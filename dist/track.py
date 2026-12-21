@@ -605,6 +605,48 @@ def finalize_when_ready(run_id: str, logger: RunLogger | None = None) -> Any:
 # ===== scrapers =====
 
 
+# --- abantether ---
+
+def parse_abantether(data: Any, coins: list[str]) -> list[dict[str, Any]]:
+    rows = data.get("data") if isinstance(data, dict) else None
+    if not isinstance(rows, list) or not rows:
+        raise RuntimeError("AbanTether: empty")
+    out: list[dict[str, Any]] = []
+    for row in rows:
+        if not isinstance(row, dict) or not row.get("symbol"):
+            continue
+        if row.get("coin_type") != "COIN" or not row.get("is_active"):
+            continue
+        symbol = str(row["symbol"]).upper()
+        if not coin_allowed(coins, symbol):
+            continue
+        mid = (float(row.get("price_buy") or 0) + float(row.get("price_sell") or 0)) / 2
+        price = num(mid, {"multiply": 10, "decimalPlaces": 8})
+        if price <= 0:
+            continue
+        out.append(
+            {
+                "currency": "IRR",
+                "symbol": symbol,
+                "price": price,
+                "volume_1d": 0,
+                "coin_volume_1d": 0,
+                "change_1d": num(row.get("percent_change_24h", 0), {"decimalPlaces": 2}),
+                "source": "abantether",
+            }
+        )
+    return out
+
+def job_abantether() -> dict[str, Any]:
+    return {"url": "https://api.abantether.ir/api/v2/manager/coins"}
+
+def register_abantether() -> dict[str, Any]:
+    return {
+        "coin_use": "all",
+        "job": job_abantether,
+        "parse": parse_abantether,
+    }
+
 # --- ariomex ---
 
 def parse_ariomex_list(lst: list, coins: list[str]) -> list[dict[str, Any]]:
@@ -703,6 +745,74 @@ def register_arzpaya() -> dict[str, Any]:
         "scrape": scrape_arzpaya,
     }
 
+# --- balinex ---
+
+def parse_balinex(rows: list[Any], coins: list[str]) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        if row.get("quoteCurrency") != "IRT" or row.get("enabled") is False or not row.get("baseCurrency"):
+            continue
+        symbol = str(row["baseCurrency"]).upper()
+        if not coin_allowed(coins, symbol):
+            continue
+        price = num(row.get("price"), {"multiply": 10, "decimalPlaces": 8})
+        if price <= 0:
+            continue
+        out.append(
+            {
+                "currency": "IRR",
+                "symbol": symbol,
+                "price": price,
+                "volume_1d": num(row.get("volume"), {"roundUp": True, "multiply": 10}),
+                "coin_volume_1d": num(row.get("volume24h")),
+                "change_1d": num(row.get("percentChange24h"), {"decimalPlaces": 2}),
+                "source": "balinex",
+            }
+        )
+    return out
+
+def scrape_balinex(coins: list[str]) -> list[dict[str, Any]]:
+    body = json.dumps(
+        {
+            "sortMarkets": "MOST_VOLUME",
+            "filterLabels": [],
+            "search": "",
+            "favorite": False,
+            "sort": [],
+            "populate": [],
+            "query": [],
+        }
+    ).encode("utf-8")
+    all_rows: list[Any] = []
+    offset = 0
+    while True:
+        response = http_request(
+            "POST",
+            f"https://api.balinex.com/landing/v3/markets/{offset}/500",
+            headers={"Content-Type": "application/json"},
+            body=body,
+            verify_ssl=SSL_VERIFY_EXCHANGE,
+        )["json"]
+        result = response.get("result") if isinstance(response, dict) else None
+        items = result.get("items") if isinstance(result, dict) else None
+        if not isinstance(items, list) or not items:
+            break
+        all_rows.extend(items)
+        offset += len(items)
+        if offset >= int(result.get("total") or 0):
+            break
+    if not all_rows:
+        raise RuntimeError("Balinex: empty")
+    return parse_balinex(all_rows, coins)
+
+def register_balinex() -> dict[str, Any]:
+    return {
+        "coin_use": "all",
+        "scrape": scrape_balinex,
+    }
+
 # --- bidarz ---
 
 def parse_bidarz_page(html: str, coin: str) -> dict[str, Any] | None:
@@ -761,6 +871,64 @@ def register_bidarz() -> dict[str, Any]:
     return {
         "coin_use": "all",
         "scrape": scrape_bidarz,
+    }
+
+# --- bit24 ---
+
+def parse_bit24(rows: list[Any], coins: list[str]) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        base = row.get("base_coin") or {}
+        if (row.get("quote_coin") or {}).get("symbol") != "IRT" or not base.get("symbol"):
+            continue
+        symbol = str(base["symbol"]).upper()
+        if not coin_allowed(coins, symbol):
+            continue
+        info = row.get("market_24h_information") or {}
+        price = num(
+            float(info.get("last_price") or 0) or float(row.get("each_price") or 0),
+            {"multiply": 10, "decimalPlaces": 8},
+        )
+        if price <= 0:
+            continue
+        out.append(
+            {
+                "currency": "IRR",
+                "symbol": symbol,
+                "price": price,
+                "volume_1d": num(info.get("quote_volume", 0), {"roundUp": True, "multiply": 10}),
+                "coin_volume_1d": num(info.get("base_volume", 0)),
+                "change_1d": num(info.get("change_percent", 0), {"decimalPlaces": 2}),
+                "source": "bit24",
+            }
+        )
+    return out
+
+def scrape_bit24(coins: list[str]) -> list[dict[str, Any]]:
+    all_rows: list[Any] = []
+    page = 1
+    last_page = 1
+    while page <= last_page:
+        response = http_get_json(
+            "https://pro.bit24.cash/api/v3/markets", {"per_page": 100, "page": page}
+        )
+        data = response.get("data") if isinstance(response, dict) else None
+        results = data.get("results") if isinstance(data, dict) else None
+        if not isinstance(results, list) or not results:
+            break
+        all_rows.extend(results)
+        last_page = int(data.get("last_page") or 1)
+        page += 1
+    if not all_rows:
+        raise RuntimeError("Bit24: empty")
+    return parse_bit24(all_rows, coins)
+
+def register_bit24() -> dict[str, Any]:
+    return {
+        "coin_use": "all",
+        "scrape": scrape_bit24,
     }
 
 # --- bitimen ---
@@ -1317,6 +1485,47 @@ def register_nobitex() -> dict[str, Any]:
         "parse": parse_nobitex,
     }
 
+# --- okex ---
+
+def parse_okex(data: Any, coins: list[str]) -> list[dict[str, Any]]:
+    if not isinstance(data, list) or not data:
+        raise RuntimeError("OKEX: empty")
+    out: list[dict[str, Any]] = []
+    for row in data:
+        if not isinstance(row, dict) or not row.get("asset"):
+            continue
+        if not row.get("allowBuy") and not row.get("allowSell"):
+            continue
+        symbol = str(row["asset"]).upper()
+        if not coin_allowed(coins, symbol):
+            continue
+        mid = (float(row.get("buyAmt") or 0) + float(row.get("sellAmt") or 0)) / 2
+        price = num(mid, {"multiply": 10, "decimalPlaces": 8})
+        if price <= 0:
+            continue
+        out.append(
+            {
+                "currency": "IRR",
+                "symbol": symbol,
+                "price": price,
+                "volume_1d": 0,
+                "coin_volume_1d": 0,
+                "change_1d": num(row.get("priceChange", 0), {"decimalPlaces": 2}),
+                "source": "okex",
+            }
+        )
+    return out
+
+def job_okex() -> dict[str, Any]:
+    return {"url": "https://azapi.ok-ex.io/api/v1/asset/otc/tickers"}
+
+def register_okex() -> dict[str, Any]:
+    return {
+        "coin_use": "all",
+        "job": job_okex,
+        "parse": parse_okex,
+    }
+
 # --- ompfinex ---
 
 def parse_ompfinex(data: Any, coins: list[str]) -> list[dict[str, Any]]:
@@ -1579,40 +1788,32 @@ def register_tabdeal() -> dict[str, Any]:
 # --- tetherland ---
 
 def parse_tetherland(data: Any, coins: list[str]) -> list[dict[str, Any]]:
-    if not isinstance(data, dict):
-        raise RuntimeError("Tetherland: empty response")
-    currencies = data.get("data", {}).get("currencies", {})
-    if not isinstance(currencies, dict) or not currencies:
+    rows = data.get("data") if isinstance(data, dict) else None
+    if not isinstance(rows, list) or not rows:
         raise RuntimeError("Tetherland: empty currencies")
     out: list[dict[str, Any]] = []
-
-    for symbol, item in currencies.items():
-        if not isinstance(item, dict):
+    for item in rows:
+        if not isinstance(item, dict) or not item.get("symbol"):
             continue
-        upper_symbol = str(symbol).upper()
-        if not coin_allowed(coins, upper_symbol):
+        symbol = str(item["symbol"]).upper()
+        if not coin_allowed(coins, symbol):
             continue
-
-        raw_price = item.get("price") or item.get("buy_price") or 0
-        price = num(raw_price, {"multiply": 10, "decimalPlaces": 8})
-        change_1d = num(item.get("diff24d", 0), {"decimalPlaces": 2})
-
+        price = num(item.get("toman_amount"), {"multiply": 10, "decimalPlaces": 8})
+        if price <= 0:
+            continue
         out.append({
             "currency": "IRR",
-            "symbol": upper_symbol,
+            "symbol": symbol,
             "price": price,
             "volume_1d": 0,
             "coin_volume_1d": 0,
-            "change_1d": change_1d,
+            "change_1d": num(item.get("changes_24h", 0), {"decimalPlaces": 2}),
             "source": "tetherland",
         })
-
     return out
 
-
 def job_tetherland() -> dict[str, Any]:
-    return {"url": "https://api.tetherland.com/currencies"}
-
+    return {"url": "https://service.tetherland.ir/api/v5/currencies"}
 
 def register_tetherland() -> dict[str, Any]:
     return {
@@ -1677,9 +1878,12 @@ def register_wallex() -> dict[str, Any]:
 
 def scraper_registry():
     return {
+    "abantether": register_abantether(),
     "ariomex": register_ariomex(),
     "arzpaya": register_arzpaya(),
+    "balinex": register_balinex(),
     "bidarz": register_bidarz(),
+    "bit24": register_bit24(),
     "bitimen": register_bitimen(),
     "bitmax": register_bitmax(),
     "bitpin": register_bitpin(),
@@ -1690,6 +1894,7 @@ def scraper_registry():
     "huluex": register_huluex(),
     "kifpool": register_kifpool(),
     "nobitex": register_nobitex(),
+    "okex": register_okex(),
     "ompfinex": register_ompfinex(),
     "ramzinex": register_ramzinex(),
     "saraf": register_saraf(),

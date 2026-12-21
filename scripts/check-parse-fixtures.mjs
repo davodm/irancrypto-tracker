@@ -12,9 +12,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import num from "../runtime/js/num.js";
 import { JSONizeResponse } from "../runtime/js/request.js";
+import { parseAbantether } from "../scrapers/abantether/scrape.js";
+import { parseBalinex } from "../scrapers/balinex/scrape.js";
 import { parsePage as parseBidarzPage } from "../scrapers/bidarz/scrape.js";
+import { parseBit24 } from "../scrapers/bit24/scrape.js";
+import { parseOkex } from "../scrapers/okex/scrape.js";
 import { parseMarkets as parseOmpfinexMarkets } from "../scrapers/ompfinex/scrape.js";
 import { processList as parseSarmayexList } from "../scrapers/sarmayex/scrape.js";
+import { processList as parseTetherlandList } from "../scrapers/tetherland/scrape.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const fixtures = path.join(root, "fixtures/parse");
@@ -36,6 +41,16 @@ const UNITS = {
   bidarzUsdtVolume: 550554819650,
   sarmayexUsdtPrice: 2345150,
   sarmayexBtcPrice: 196861052430,
+  okexBtcPrice: 130637243492.5,
+  okexUsdtPrice: 2895500,
+  abantherUsdtPrice: 2899130,
+  abantherBtcPrice: 130804135983.3,
+  bit24BtcPrice: 130867275000,
+  bit24BtcVolume: 4345780066100,
+  balinexBtcPrice: 130847045060,
+  balinexBtcVolume: 272859373150,
+  tetherlandBtcPrice: 130565684900,
+  tetherlandUsdtPrice: 2894500,
 };
 
 function assert(cond, msg) {
@@ -146,6 +161,40 @@ function run(bin, args, label) {
   assert(price("BTC") === UNITS.sarmayexBtcPrice, `sarmayex js BTC price ${price("BTC")}`);
 }
 
+// --- JS: Toman-quoted exchanges (x10 to Rial) ---
+{
+  const priceOf = (rows, symbol) => rows.find((r) => r.symbol === symbol)?.price;
+
+  const okex = parseOkex(readJson("okex-tickers.json"), []);
+  assert(okex.length === 2, `okex js expected 2 rows, got ${okex.length}`);
+  assert(priceOf(okex, "BTC") === UNITS.okexBtcPrice, `okex js BTC price ${priceOf(okex, "BTC")}`);
+  assert(priceOf(okex, "USDT") === UNITS.okexUsdtPrice, "okex js USDT price");
+
+  const aban = parseAbantether(readJson("abantether-coins.json").data, []);
+  assert(aban.length === 2, `abantether js expected 2 rows, got ${aban.length}`);
+  assert(priceOf(aban, "USDT") === UNITS.abantherUsdtPrice, "abantether js USDT price");
+  assert(priceOf(aban, "BTC") === UNITS.abantherBtcPrice, "abantether js BTC price");
+
+  const bit24 = parseBit24(readJson("bit24-markets.json"), []);
+  assert(bit24.length === 1, `bit24 js expected 1 row, got ${bit24.length}`);
+  assert(bit24[0].price === UNITS.bit24BtcPrice, `bit24 js BTC price ${bit24[0].price}`);
+  assert(bit24[0].volume_1d === UNITS.bit24BtcVolume, `bit24 js BTC volume ${bit24[0].volume_1d}`);
+  assert(bit24[0].change_1d === -3.48, "bit24 js BTC change");
+
+  const balinex = parseBalinex(readJson("balinex-markets.json"), []);
+  assert(balinex.length === 1, `balinex js expected 1 row, got ${balinex.length}`);
+  assert(balinex[0].price === UNITS.balinexBtcPrice, `balinex js BTC price ${balinex[0].price}`);
+  assert(
+    balinex[0].volume_1d === UNITS.balinexBtcVolume,
+    `balinex js BTC volume ${balinex[0].volume_1d}`,
+  );
+
+  const teth = parseTetherlandList(readJson("tetherland-currencies.json").data, []);
+  assert(teth.length === 2, `tetherland js expected 2 rows, got ${teth.length}`);
+  assert(priceOf(teth, "BTC") === UNITS.tetherlandBtcPrice, "tetherland js BTC price");
+  assert(priceOf(teth, "USDT") === UNITS.tetherlandUsdtPrice, "tetherland js USDT price");
+}
+
 // --- PHP harness file ---
 {
   const phpPath = path.join(fixtures, "_harness.php");
@@ -174,6 +223,11 @@ require ${JSON.stringify(path.join(root, "scrapers/nobitex/scrape.php"))};
 require ${JSON.stringify(path.join(root, "scrapers/ompfinex/scrape.php"))};
 require ${JSON.stringify(path.join(root, "scrapers/bidarz/scrape.php"))};
 require ${JSON.stringify(path.join(root, "scrapers/sarmayex/scrape.php"))};
+require ${JSON.stringify(path.join(root, "scrapers/okex/scrape.php"))};
+require ${JSON.stringify(path.join(root, "scrapers/abantether/scrape.php"))};
+require ${JSON.stringify(path.join(root, "scrapers/bit24/scrape.php"))};
+require ${JSON.stringify(path.join(root, "scrapers/balinex/scrape.php"))};
+require ${JSON.stringify(path.join(root, "scrapers/tetherland/scrape.php"))};
 $bitpin = json_decode(file_get_contents(${JSON.stringify(path.join(fixtures, "bitpin-page.json"))}), true);
 $out = parse_bitpin_list($bitpin['results'], ['btc', 'ETH']);
 if (count($out) !== 2) { fwrite(STDERR, 'bitpin php count '.count($out).PHP_EOL); exit(1); }
@@ -197,6 +251,27 @@ $sarmayex = parse_sarmayex(json_decode(file_get_contents(${JSON.stringify(path.j
 expect(count($sarmayex) === 2, 'sarmayex php count '.count($sarmayex));
 expect(by_symbol($sarmayex, 'USDT')['price'] == ${UNITS.sarmayexUsdtPrice}, 'sarmayex php USDT price');
 expect(by_symbol($sarmayex, 'BTC')['price'] == ${UNITS.sarmayexBtcPrice}, 'sarmayex php BTC price');
+$okex = parse_okex(json_decode(file_get_contents(${JSON.stringify(path.join(fixtures, "okex-tickers.json"))}), true), []);
+expect(count($okex) === 2, 'okex php count '.count($okex));
+expect(by_symbol($okex, 'BTC')['price'] == ${UNITS.okexBtcPrice}, 'okex php BTC price');
+expect(by_symbol($okex, 'USDT')['price'] == ${UNITS.okexUsdtPrice}, 'okex php USDT price');
+$aban = parse_abantether(json_decode(file_get_contents(${JSON.stringify(path.join(fixtures, "abantether-coins.json"))}), true), []);
+expect(count($aban) === 2, 'abantether php count '.count($aban));
+expect(by_symbol($aban, 'USDT')['price'] == ${UNITS.abantherUsdtPrice}, 'abantether php USDT price');
+expect(by_symbol($aban, 'BTC')['price'] == ${UNITS.abantherBtcPrice}, 'abantether php BTC price');
+$bit24 = parse_bit24(json_decode(file_get_contents(${JSON.stringify(path.join(fixtures, "bit24-markets.json"))}), true), []);
+expect(count($bit24) === 1, 'bit24 php count '.count($bit24));
+expect($bit24[0]['price'] == ${UNITS.bit24BtcPrice}, 'bit24 php BTC price');
+expect($bit24[0]['volume_1d'] == ${UNITS.bit24BtcVolume}, 'bit24 php BTC volume');
+expect($bit24[0]['change_1d'] == -3.48, 'bit24 php BTC change');
+$balinex = parse_balinex(json_decode(file_get_contents(${JSON.stringify(path.join(fixtures, "balinex-markets.json"))}), true), []);
+expect(count($balinex) === 1, 'balinex php count '.count($balinex));
+expect($balinex[0]['price'] == ${UNITS.balinexBtcPrice}, 'balinex php BTC price');
+expect($balinex[0]['volume_1d'] == ${UNITS.balinexBtcVolume}, 'balinex php BTC volume');
+$teth = parse_tetherland(json_decode(file_get_contents(${JSON.stringify(path.join(fixtures, "tetherland-currencies.json"))}), true), []);
+expect(count($teth) === 2, 'tetherland php count '.count($teth));
+expect(by_symbol($teth, 'BTC')['price'] == ${UNITS.tetherlandBtcPrice}, 'tetherland php BTC price');
+expect(by_symbol($teth, 'USDT')['price'] == ${UNITS.tetherlandUsdtPrice}, 'tetherland php USDT price');
 echo "php ok\\n";
 `;
   fs.writeFileSync(phpPath, php);
@@ -266,6 +341,8 @@ ${extractParse(fs.readFileSync(path.join(root, "scrapers/bidarz/scrape.py"), "ut
 
 ${extractParse(fs.readFileSync(path.join(root, "scrapers/sarmayex/scrape.py"), "utf8"))}
 
+${["okex", "abantether", "bit24", "balinex", "tetherland"].map((slug) => extractParse(fs.readFileSync(path.join(root, `scrapers/${slug}/scrape.py`), "utf8"))).join("\n\n")}
+
 bitpin = json.load(open(${JSON.stringify(path.join(fixtures, "bitpin-page.json"))}))
 out = parse_bitpin_list(bitpin["results"], ["btc", "ETH"])
 assert len(out) == 2, out
@@ -289,6 +366,26 @@ sarmayex = parse_sarmayex(_sarmayex_data, [])
 assert len(sarmayex) == 2, sarmayex
 assert by_symbol(sarmayex, "USDT")["price"] == ${UNITS.sarmayexUsdtPrice}, sarmayex
 assert by_symbol(sarmayex, "BTC")["price"] == ${UNITS.sarmayexBtcPrice}, sarmayex
+_load = lambda name: json.load(open(${JSON.stringify(fixtures)} + "/" + name))
+okex = parse_okex(_load("okex-tickers.json"), [])
+assert len(okex) == 2, okex
+assert by_symbol(okex, "BTC")["price"] == ${UNITS.okexBtcPrice}, okex
+assert by_symbol(okex, "USDT")["price"] == ${UNITS.okexUsdtPrice}, okex
+aban = parse_abantether(_load("abantether-coins.json"), [])
+assert len(aban) == 2, aban
+assert by_symbol(aban, "USDT")["price"] == ${UNITS.abantherUsdtPrice}, aban
+assert by_symbol(aban, "BTC")["price"] == ${UNITS.abantherBtcPrice}, aban
+bit24 = parse_bit24(_load("bit24-markets.json"), [])
+assert len(bit24) == 1, bit24
+assert bit24[0]["price"] == ${UNITS.bit24BtcPrice} and bit24[0]["volume_1d"] == ${UNITS.bit24BtcVolume}, bit24
+assert bit24[0]["change_1d"] == -3.48, bit24
+balinex = parse_balinex(_load("balinex-markets.json"), [])
+assert len(balinex) == 1, balinex
+assert balinex[0]["price"] == ${UNITS.balinexBtcPrice} and balinex[0]["volume_1d"] == ${UNITS.balinexBtcVolume}, balinex
+teth = parse_tetherland(_load("tetherland-currencies.json"), [])
+assert len(teth) == 2, teth
+assert by_symbol(teth, "BTC")["price"] == ${UNITS.tetherlandBtcPrice}, teth
+assert by_symbol(teth, "USDT")["price"] == ${UNITS.tetherlandUsdtPrice}, teth
 print("python ok")
 `;
   fs.writeFileSync(pyPath, py);

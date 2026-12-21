@@ -2,9 +2,12 @@
 
 def scraper_registry():
     return {
+    "abantether": register_abantether(),
     "ariomex": register_ariomex(),
     "arzpaya": register_arzpaya(),
+    "balinex": register_balinex(),
     "bidarz": register_bidarz(),
+    "bit24": register_bit24(),
     "bitimen": register_bitimen(),
     "bitmax": register_bitmax(),
     "bitpin": register_bitpin(),
@@ -15,6 +18,7 @@ def scraper_registry():
     "huluex": register_huluex(),
     "kifpool": register_kifpool(),
     "nobitex": register_nobitex(),
+    "okex": register_okex(),
     "ompfinex": register_ompfinex(),
     "ramzinex": register_ramzinex(),
     "saraf": register_saraf(),

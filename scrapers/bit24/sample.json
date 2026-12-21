@@ -1,0 +1,1667 @@
+{
+  "success": true,
+  "status_code": 200,
+  "error": null,
+  "data": {
+    "message": "",
+    "has_paginate": 1,
+    "total_data": 351,
+    "current_page": 1,
+    "from": 1,
+    "to": 100,
+    "last_page": 4,
+    "per_page": 100,
+    "results": [
+      {
+        "id": 1,
+        "market_name": "BTC/IRT",
+        "quote_coin_decimal": 0,
+        "base_coin_decimal": 7,
+        "each_price": "13078689261.0000000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "50000",
+        "max_leverage": "50.0",
+        "margin_profit_retention_fee": "0.000",
+        "margin_order_expire_days": 30,
+        "min_long_margin_leverage": "1.5",
+        "min_short_margin_leverage": "1.0",
+        "max_long_margin_leverage": "50.0",
+        "max_short_margin_leverage": "50.0",
+        "base_coin": {
+          "symbol": "BTC",
+          "name": "bitcoin",
+          "fa_name": "بیت کوین",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/Bitcoin - BTC.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "32.6256781",
+          "quote_volume": "434578006610",
+          "change_percent": "-3.48",
+          "change_amount": "-472150795",
+          "min_price": "13006234042",
+          "max_price": "13653443874",
+          "first_price": "13558878295",
+          "last_price": "13086727500"
+        }
+      },
+      {
+        "id": 7,
+        "market_name": "USDT/IRT",
+        "quote_coin_decimal": 0,
+        "base_coin_decimal": 2,
+        "each_price": "0",
+        "auth_required": true,
+        "is_favorite": false,
+        "total_min": "50000",
+        "max_leverage": null,
+        "margin_profit_retention_fee": null,
+        "margin_order_expire_days": null,
+        "min_long_margin_leverage": null,
+        "min_short_margin_leverage": null,
+        "max_long_margin_leverage": null,
+        "max_short_margin_leverage": null,
+        "base_coin": {
+          "symbol": "USDT",
+          "name": "Tether",
+          "fa_name": "تتر",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/Tether - USDT.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 0,
+          "name": "غیرفعال"
+        },
+        "bot_order_status": {
+          "index": 0,
+          "name": "غیرفعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "0",
+          "quote_volume": "0",
+          "change_percent": "0",
+          "change_amount": "0",
+          "min_price": "0",
+          "max_price": "0",
+          "first_price": "0",
+          "last_price": "0"
+        }
+      },
+      {
+        "id": 3,
+        "market_name": "ETH/IRT",
+        "quote_coin_decimal": 0,
+        "base_coin_decimal": 6,
+        "each_price": "430693296.0000000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "50000",
+        "max_leverage": "100.0",
+        "margin_profit_retention_fee": "0.000",
+        "margin_order_expire_days": 30,
+        "min_long_margin_leverage": "1.5",
+        "min_short_margin_leverage": "1.0",
+        "max_long_margin_leverage": "100.0",
+        "max_short_margin_leverage": "100.0",
+        "base_coin": {
+          "symbol": "ETH",
+          "name": "Ethereum",
+          "fa_name": "اتریوم",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/Ethereum - ETH.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "328.927754",
+          "quote_volume": "144942459569",
+          "change_percent": "-3.92",
+          "change_amount": "-17586184",
+          "min_price": "428921098",
+          "max_price": "452945430",
+          "first_price": "448279480",
+          "last_price": "430693296"
+        }
+      },
+      {
+        "id": 640,
+        "market_name": "RIVER/IRT",
+        "quote_coin_decimal": 0,
+        "base_coin_decimal": 3,
+        "each_price": "317472.0000000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "100000",
+        "max_leverage": null,
+        "margin_profit_retention_fee": null,
+        "margin_order_expire_days": null,
+        "min_long_margin_leverage": null,
+        "min_short_margin_leverage": null,
+        "max_long_margin_leverage": null,
+        "max_short_margin_leverage": null,
+        "base_coin": {
+          "symbol": "RIVER",
+          "name": "River",
+          "fa_name": "ریور",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/RIVER.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 0,
+          "name": "غیرفعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "223373.683",
+          "quote_volume": "76960040662",
+          "change_percent": "-11.83",
+          "change_amount": "-42610",
+          "min_price": "311294",
+          "max_price": "369453",
+          "first_price": "360082",
+          "last_price": "317472"
+        }
+      },
+      {
+        "id": 541,
+        "market_name": "ZEC/IRT",
+        "quote_coin_decimal": 0,
+        "base_coin_decimal": 5,
+        "each_price": "186740676.0000000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "50000",
+        "max_leverage": "30.0",
+        "margin_profit_retention_fee": "0.000",
+        "margin_order_expire_days": 30,
+        "min_long_margin_leverage": "1.5",
+        "min_short_margin_leverage": "1.5",
+        "max_long_margin_leverage": "30.0",
+        "max_short_margin_leverage": "30.0",
+        "base_coin": {
+          "symbol": "ZEC",
+          "name": "Zcash",
+          "fa_name": "زد کش",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/Zcash - ZEC.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "168.1746",
+          "quote_volume": "32395121150",
+          "change_percent": "-7.37",
+          "change_amount": "-14879734",
+          "min_price": "185800944",
+          "max_price": "213000000",
+          "first_price": "201659074",
+          "last_price": "186779340"
+        }
+      },
+      {
+        "id": 19,
+        "market_name": "DOGE/IRT",
+        "quote_coin_decimal": 0,
+        "base_coin_decimal": 1,
+        "each_price": "13851.0000000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "50000",
+        "max_leverage": "30.0",
+        "margin_profit_retention_fee": "0.000",
+        "margin_order_expire_days": 30,
+        "min_long_margin_leverage": "1.5",
+        "min_short_margin_leverage": "1.5",
+        "max_long_margin_leverage": "30.0",
+        "max_short_margin_leverage": "30.0",
+        "base_coin": {
+          "symbol": "DOGE",
+          "name": "Dogecoin",
+          "fa_name": "دوج کوین",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/Dogecoin - DOGE.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "1853905.2",
+          "quote_volume": "26389661493",
+          "change_percent": "-4.68",
+          "change_amount": "-682",
+          "min_price": "13790",
+          "max_price": "14594",
+          "first_price": "14545",
+          "last_price": "13863"
+        }
+      },
+      {
+        "id": 9,
+        "market_name": "TRX/IRT",
+        "quote_coin_decimal": 0,
+        "base_coin_decimal": 2,
+        "each_price": "81358.0000000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "50000",
+        "max_leverage": "50.0",
+        "margin_profit_retention_fee": "0.000",
+        "margin_order_expire_days": 30,
+        "min_long_margin_leverage": "1.5",
+        "min_short_margin_leverage": "1.0",
+        "max_long_margin_leverage": "50.0",
+        "max_short_margin_leverage": "50.0",
+        "base_coin": {
+          "symbol": "TRX",
+          "name": "Tron",
+          "fa_name": "ترون",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/Tron - TRX.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "316648.5",
+          "quote_volume": "25778324418",
+          "change_percent": "-0.67",
+          "change_amount": "-555",
+          "min_price": "80593",
+          "max_price": "82197",
+          "first_price": "81770",
+          "last_price": "81215"
+        }
+      },
+      {
+        "id": 20,
+        "market_name": "XRP/IRT",
+        "quote_coin_decimal": 0,
+        "base_coin_decimal": 2,
+        "each_price": "218124.0000000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "50000",
+        "max_leverage": "30.0",
+        "margin_profit_retention_fee": "0.000",
+        "margin_order_expire_days": 30,
+        "min_long_margin_leverage": "1.5",
+        "min_short_margin_leverage": "1.5",
+        "max_long_margin_leverage": "30.0",
+        "max_short_margin_leverage": "30.0",
+        "base_coin": {
+          "symbol": "XRP",
+          "name": "Ripple",
+          "fa_name": "ریپل",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/Ripple - XRP.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "97044.45",
+          "quote_volume": "21654183564",
+          "change_percent": "-4.75",
+          "change_amount": "-10890",
+          "min_price": "217540",
+          "max_price": "229775",
+          "first_price": "229014",
+          "last_price": "218124"
+        }
+      },
+      {
+        "id": 33,
+        "market_name": "ONE/IRT",
+        "quote_coin_decimal": 2,
+        "base_coin_decimal": 0,
+        "each_price": "243.1800000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "50000",
+        "max_leverage": "5.0",
+        "margin_profit_retention_fee": "0.000",
+        "margin_order_expire_days": 30,
+        "min_long_margin_leverage": "1.5",
+        "min_short_margin_leverage": "1.0",
+        "max_long_margin_leverage": "5.0",
+        "max_short_margin_leverage": "5.0",
+        "base_coin": {
+          "symbol": "ONE",
+          "name": "Harmony",
+          "fa_name": "هارمونی",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/Harmony - ONE.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "52848842",
+          "quote_volume": "13413887033",
+          "change_percent": "-6.33",
+          "change_amount": "-16.45",
+          "min_price": "242.9",
+          "max_price": "262.13",
+          "first_price": "259.63",
+          "last_price": "243.18"
+        }
+      },
+      {
+        "id": 481,
+        "market_name": "SOL/IRT",
+        "quote_coin_decimal": 0,
+        "base_coin_decimal": 4,
+        "each_price": "16735372.0000000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "50000",
+        "max_leverage": "30.0",
+        "margin_profit_retention_fee": "0.000",
+        "margin_order_expire_days": 30,
+        "min_long_margin_leverage": "1.5",
+        "min_short_margin_leverage": "1.0",
+        "max_long_margin_leverage": "30.0",
+        "max_short_margin_leverage": "30.0",
+        "base_coin": {
+          "symbol": "SOL",
+          "name": "Solana",
+          "fa_name": "سولانا",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/Solana - SOL.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "762.8414",
+          "quote_volume": "13130537812",
+          "change_percent": "-4.78",
+          "change_amount": "-841735",
+          "min_price": "16657236",
+          "max_price": "17653958",
+          "first_price": "17583471",
+          "last_price": "16741736"
+        }
+      },
+      {
+        "id": 684,
+        "market_name": "POL/IRT",
+        "quote_coin_decimal": 0,
+        "base_coin_decimal": 1,
+        "each_price": "16515.0000000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "50000",
+        "max_leverage": "10.0",
+        "margin_profit_retention_fee": "0.000",
+        "margin_order_expire_days": 30,
+        "min_long_margin_leverage": "1.5",
+        "min_short_margin_leverage": "1.0",
+        "max_long_margin_leverage": "10.0",
+        "max_short_margin_leverage": "10.0",
+        "base_coin": {
+          "symbol": "POL",
+          "name": "Polygon Ecosystem Token",
+          "fa_name": "پل",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/Polygon - POL.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "645456.7",
+          "quote_volume": "10976601102",
+          "change_percent": "-4.72",
+          "change_amount": "-818",
+          "min_price": "16422",
+          "max_price": "17356",
+          "first_price": "17327",
+          "last_price": "16509"
+        }
+      },
+      {
+        "id": 17,
+        "market_name": "BNB/IRT",
+        "quote_coin_decimal": 0,
+        "base_coin_decimal": 5,
+        "each_price": "127214622.0000000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "50000",
+        "max_leverage": "30.0",
+        "margin_profit_retention_fee": "0.000",
+        "margin_order_expire_days": 30,
+        "min_long_margin_leverage": "1.5",
+        "min_short_margin_leverage": "1.0",
+        "max_long_margin_leverage": "30.0",
+        "max_short_margin_leverage": "30.0",
+        "base_coin": {
+          "symbol": "BNB",
+          "name": "Binance Coin",
+          "fa_name": "بایننس کوین",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/Binance - BNB.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "69.3196",
+          "quote_volume": "9007816776",
+          "change_percent": "-3.09",
+          "change_amount": "-4061028",
+          "min_price": "126831259",
+          "max_price": "132224723",
+          "first_price": "131331869",
+          "last_price": "127270841"
+        }
+      },
+      {
+        "id": 84,
+        "market_name": "USDC/IRT",
+        "quote_coin_decimal": 0,
+        "base_coin_decimal": 3,
+        "each_price": "289821.0000000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "50000",
+        "max_leverage": "5.0",
+        "margin_profit_retention_fee": "0.000",
+        "margin_order_expire_days": 30,
+        "min_long_margin_leverage": "1.5",
+        "min_short_margin_leverage": "1.0",
+        "max_long_margin_leverage": "5.0",
+        "max_short_margin_leverage": "5.0",
+        "base_coin": {
+          "symbol": "USDC",
+          "name": "USDC",
+          "fa_name": "یو اس دی سی",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/USDC.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "28120.784",
+          "quote_volume": "8169404296",
+          "change_percent": "-0.6",
+          "change_amount": "-1751",
+          "min_price": "289545",
+          "max_price": "291893",
+          "first_price": "291572",
+          "last_price": "289821"
+        }
+      },
+      {
+        "id": 677,
+        "market_name": "GRAM/IRT",
+        "quote_coin_decimal": 0,
+        "base_coin_decimal": 2,
+        "each_price": "211836.0000000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "50000",
+        "max_leverage": "6.0",
+        "margin_profit_retention_fee": "0.000",
+        "margin_order_expire_days": 30,
+        "min_long_margin_leverage": "1.5",
+        "min_short_margin_leverage": "1.0",
+        "max_long_margin_leverage": "6.0",
+        "max_short_margin_leverage": "6.0",
+        "base_coin": {
+          "symbol": "GRAM",
+          "name": "Gram",
+          "fa_name": "گرام",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/GRAM.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "27226.11",
+          "quote_volume": "5965539904",
+          "change_percent": "-4.54",
+          "change_amount": "-10098",
+          "min_price": "211111",
+          "max_price": "222882",
+          "first_price": "221978",
+          "last_price": "211880"
+        }
+      },
+      {
+        "id": 176,
+        "market_name": "ALGO/IRT",
+        "quote_coin_decimal": 0,
+        "base_coin_decimal": 1,
+        "each_price": "28776.0000000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "50000",
+        "max_leverage": null,
+        "margin_profit_retention_fee": null,
+        "margin_order_expire_days": null,
+        "min_long_margin_leverage": null,
+        "min_short_margin_leverage": null,
+        "max_long_margin_leverage": null,
+        "max_short_margin_leverage": null,
+        "base_coin": {
+          "symbol": "ALGO",
+          "name": "Algorand",
+          "fa_name": "آلگوراند",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/Algorand - ALGO.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 0,
+          "name": "غیرفعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "176955.8",
+          "quote_volume": "5325356241",
+          "change_percent": "-8.28",
+          "change_amount": "-2601",
+          "min_price": "28678",
+          "max_price": "33847",
+          "first_price": "31383",
+          "last_price": "28782"
+        }
+      },
+      {
+        "id": 638,
+        "market_name": "USOON/IRT",
+        "quote_coin_decimal": 0,
+        "base_coin_decimal": 5,
+        "each_price": "39218806.0000000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "100000",
+        "max_leverage": "5.0",
+        "margin_profit_retention_fee": "0.000",
+        "margin_order_expire_days": 30,
+        "min_long_margin_leverage": "1.5",
+        "min_short_margin_leverage": "1.5",
+        "max_long_margin_leverage": "5.0",
+        "max_short_margin_leverage": "5.0",
+        "base_coin": {
+          "symbol": "USOON",
+          "name": "United States Oil Tokenized Fund",
+          "fa_name": "نفت",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/USOON.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "127.79403",
+          "quote_volume": "4825100246",
+          "change_percent": "0.95",
+          "change_amount": "372618",
+          "min_price": "37694636",
+          "max_price": "39218806",
+          "first_price": "38846188",
+          "last_price": "39218806"
+        }
+      },
+      {
+        "id": 313,
+        "market_name": "PEPE/IRT",
+        "quote_coin_decimal": 4,
+        "base_coin_decimal": 0,
+        "each_price": "1.1307000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "50000",
+        "max_leverage": "6.0",
+        "margin_profit_retention_fee": "0.000",
+        "margin_order_expire_days": 30,
+        "min_long_margin_leverage": "1.5",
+        "min_short_margin_leverage": "1.0",
+        "max_long_margin_leverage": "6.0",
+        "max_short_margin_leverage": "6.0",
+        "base_coin": {
+          "symbol": "PEPE",
+          "name": "Pepe",
+          "fa_name": "پپه",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/PEPE.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "3859978691",
+          "quote_volume": "4506753576",
+          "change_percent": "-4.71",
+          "change_amount": "-0.0559",
+          "min_price": "1.1238",
+          "max_price": "1.1921",
+          "first_price": "1.1868",
+          "last_price": "1.1309"
+        }
+      },
+      {
+        "id": 320,
+        "market_name": "PAXG/IRT",
+        "quote_coin_decimal": 0,
+        "base_coin_decimal": 6,
+        "each_price": "1044484301.0000000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "50000",
+        "max_leverage": "20.0",
+        "margin_profit_retention_fee": "0.000",
+        "margin_order_expire_days": 30,
+        "min_long_margin_leverage": "1.5",
+        "min_short_margin_leverage": "1.0",
+        "max_long_margin_leverage": "20.0",
+        "max_short_margin_leverage": "20.0",
+        "base_coin": {
+          "symbol": "PAXG",
+          "name": "PAX Gold",
+          "fa_name": "پکس گلد",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/Paxgold - PAXG.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "3.526183",
+          "quote_volume": "3718945516",
+          "change_percent": "-1.33",
+          "change_amount": "-14115741",
+          "min_price": "1043590010",
+          "max_price": "1064494548",
+          "first_price": "1058579756",
+          "last_price": "1044464015"
+        }
+      },
+      {
+        "id": 537,
+        "market_name": "XAUT/IRT",
+        "quote_coin_decimal": 0,
+        "base_coin_decimal": 6,
+        "each_price": "1045272530.0000000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "50000",
+        "max_leverage": "6.0",
+        "margin_profit_retention_fee": "0.000",
+        "margin_order_expire_days": 30,
+        "min_long_margin_leverage": "1.5",
+        "min_short_margin_leverage": "1.5",
+        "max_long_margin_leverage": "6.0",
+        "max_short_margin_leverage": "6.0",
+        "base_coin": {
+          "symbol": "XAUT",
+          "name": "Tether Gold",
+          "fa_name": "تتر گلد",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/Tethergold - XAUT.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "bot_order_status": {
+          "index": 0,
+          "name": "غیرفعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "2.7944",
+          "quote_volume": "2947719747",
+          "change_percent": "-1.31",
+          "change_amount": "-13960335",
+          "min_price": "1044815245",
+          "max_price": "1066751196",
+          "first_price": "1060000000",
+          "last_price": "1046039665"
+        }
+      },
+      {
+        "id": 632,
+        "market_name": "JELLYJELLY/IRT",
+        "quote_coin_decimal": 0,
+        "base_coin_decimal": 1,
+        "each_price": "6591.0000000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "100000",
+        "max_leverage": null,
+        "margin_profit_retention_fee": null,
+        "margin_order_expire_days": null,
+        "min_long_margin_leverage": null,
+        "min_short_margin_leverage": null,
+        "max_long_margin_leverage": null,
+        "max_short_margin_leverage": null,
+        "base_coin": {
+          "symbol": "JELLYJELLY",
+          "name": "Jelly-My-Jelly",
+          "fa_name": "جلی",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/JELLYJELLY.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 0,
+          "name": "غیرفعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "369190.3",
+          "quote_volume": "2637003218",
+          "change_percent": "-4.31",
+          "change_amount": "-297",
+          "min_price": "6152",
+          "max_price": "8525",
+          "first_price": "6888",
+          "last_price": "6591"
+        }
+      },
+      {
+        "id": 545,
+        "market_name": "HYPE/IRT",
+        "quote_coin_decimal": 0,
+        "base_coin_decimal": 4,
+        "each_price": "19107303.0000000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "50000",
+        "max_leverage": "10.0",
+        "margin_profit_retention_fee": "0.000",
+        "margin_order_expire_days": 30,
+        "min_long_margin_leverage": "1.5",
+        "min_short_margin_leverage": "1.5",
+        "max_long_margin_leverage": "10.0",
+        "max_short_margin_leverage": "10.0",
+        "base_coin": {
+          "symbol": "HYPE",
+          "name": "Hyperliquid",
+          "fa_name": "هایپرلیکوئید",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/Hyperliquid - HYPE.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "123.4607",
+          "quote_volume": "2382163016",
+          "change_percent": "-1.03",
+          "change_amount": "-199741",
+          "min_price": "19001872",
+          "max_price": "19865022",
+          "first_price": "19323174",
+          "last_price": "19123433"
+        }
+      },
+      {
+        "id": 172,
+        "market_name": "VET/IRT",
+        "quote_coin_decimal": 0,
+        "base_coin_decimal": 0,
+        "each_price": "1256.0000000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "50000",
+        "max_leverage": null,
+        "margin_profit_retention_fee": null,
+        "margin_order_expire_days": null,
+        "min_long_margin_leverage": null,
+        "min_short_margin_leverage": null,
+        "max_long_margin_leverage": null,
+        "max_short_margin_leverage": null,
+        "base_coin": {
+          "symbol": "VET",
+          "name": "VeChain",
+          "fa_name": "وی چین",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/VeChain - VET.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 0,
+          "name": "غیرفعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "1421745",
+          "quote_volume": "1828975531",
+          "change_percent": "-4.92",
+          "change_amount": "-65",
+          "min_price": "1253",
+          "max_price": "1393",
+          "first_price": "1321",
+          "last_price": "1256"
+        }
+      },
+      {
+        "id": 252,
+        "market_name": "ICP/IRT",
+        "quote_coin_decimal": 0,
+        "base_coin_decimal": 3,
+        "each_price": "412950.0000000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "50000",
+        "max_leverage": "10.0",
+        "margin_profit_retention_fee": "0.000",
+        "margin_order_expire_days": 30,
+        "min_long_margin_leverage": "1.5",
+        "min_short_margin_leverage": "1.0",
+        "max_long_margin_leverage": "10.0",
+        "max_short_margin_leverage": "10.0",
+        "base_coin": {
+          "symbol": "ICP",
+          "name": "Internet Computer",
+          "fa_name": "اینترنت کامپیوتر",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/Internet computer - ICP.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "3861.569",
+          "quote_volume": "1683781994",
+          "change_percent": "-6.78",
+          "change_amount": "-30045",
+          "min_price": "409451",
+          "max_price": "443404",
+          "first_price": "442791",
+          "last_price": "412746"
+        }
+      },
+      {
+        "id": 36,
+        "market_name": "LTC/IRT",
+        "quote_coin_decimal": 0,
+        "base_coin_decimal": 4,
+        "each_price": "12121527.0000000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "50000",
+        "max_leverage": "10.0",
+        "margin_profit_retention_fee": "0.000",
+        "margin_order_expire_days": 30,
+        "min_long_margin_leverage": "1.5",
+        "min_short_margin_leverage": "1.0",
+        "max_long_margin_leverage": "10.0",
+        "max_short_margin_leverage": "10.0",
+        "base_coin": {
+          "symbol": "LTC",
+          "name": "litecoin",
+          "fa_name": "لایت کوین",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/Litecoin - LTC.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "128.4419",
+          "quote_volume": "1637052955",
+          "change_percent": "-4.5",
+          "change_amount": "-571857",
+          "min_price": "11992267",
+          "max_price": "12914136",
+          "first_price": "12693384",
+          "last_price": "12121527"
+        }
+      },
+      {
+        "id": 644,
+        "market_name": "RAIN/IRT",
+        "quote_coin_decimal": 2,
+        "base_coin_decimal": 0,
+        "each_price": "479.9900000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "50000",
+        "max_leverage": null,
+        "margin_profit_retention_fee": null,
+        "margin_order_expire_days": null,
+        "min_long_margin_leverage": null,
+        "min_short_margin_leverage": null,
+        "max_long_margin_leverage": null,
+        "max_short_margin_leverage": null,
+        "base_coin": {
+          "symbol": "RAIN",
+          "name": "Rain",
+          "fa_name": "رین",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/RAIN.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 0,
+          "name": "غیرفعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "2782784",
+          "quote_volume": "1367014765",
+          "change_percent": "-3.77",
+          "change_amount": "-18.83",
+          "min_price": "476.18",
+          "max_price": "507.94",
+          "first_price": "498.82",
+          "last_price": "479.99"
+        }
+      },
+      {
+        "id": 21,
+        "market_name": "SHIB/IRT",
+        "quote_coin_decimal": 4,
+        "base_coin_decimal": 0,
+        "each_price": "0.9041000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "50000",
+        "max_leverage": "5.0",
+        "margin_profit_retention_fee": "0.000",
+        "margin_order_expire_days": 30,
+        "min_long_margin_leverage": "1.5",
+        "min_short_margin_leverage": "1.0",
+        "max_long_margin_leverage": "5.0",
+        "max_short_margin_leverage": "5.0",
+        "base_coin": {
+          "symbol": "SHIB",
+          "name": "SHIBA INU",
+          "fa_name": "شیبا اینو",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/Shibainu - SHIB.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "1476268582",
+          "quote_volume": "1354397120",
+          "change_percent": "-3.58",
+          "change_amount": "-0.0337",
+          "min_price": "0.9014",
+          "max_price": "0.9471",
+          "first_price": "0.9409",
+          "last_price": "0.9072"
+        }
+      },
+      {
+        "id": 290,
+        "market_name": "USTC/IRT",
+        "quote_coin_decimal": 2,
+        "base_coin_decimal": 0,
+        "each_price": "866.6500000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "50000",
+        "max_leverage": null,
+        "margin_profit_retention_fee": null,
+        "margin_order_expire_days": null,
+        "min_long_margin_leverage": null,
+        "min_short_margin_leverage": null,
+        "max_long_margin_leverage": null,
+        "max_short_margin_leverage": null,
+        "base_coin": {
+          "symbol": "USTC",
+          "name": "TerraUSD",
+          "fa_name": "ترا یو اس دی",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/TerraClassicUSD - USTC.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 0,
+          "name": "غیرفعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "1373321",
+          "quote_volume": "1276483991",
+          "change_percent": "-2.8",
+          "change_amount": "-25.03",
+          "min_price": "865.63",
+          "max_price": "982.76",
+          "first_price": "891.68",
+          "last_price": "866.65"
+        }
+      },
+      {
+        "id": 24,
+        "market_name": "LINK/IRT",
+        "quote_coin_decimal": 0,
+        "base_coin_decimal": 3,
+        "each_price": "2242859.0000000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "50000",
+        "max_leverage": null,
+        "margin_profit_retention_fee": null,
+        "margin_order_expire_days": null,
+        "min_long_margin_leverage": null,
+        "min_short_margin_leverage": null,
+        "max_long_margin_leverage": null,
+        "max_short_margin_leverage": null,
+        "base_coin": {
+          "symbol": "LINK",
+          "name": "Chain Link",
+          "fa_name": "چین لینک",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/Chainlink - LINK.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 0,
+          "name": "غیرفعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "465.371",
+          "quote_volume": "1053268672",
+          "change_percent": "-2.94",
+          "change_amount": "-67943",
+          "min_price": "2228530",
+          "max_price": "2329610",
+          "first_price": "2310802",
+          "last_price": "2242859"
+        }
+      },
+      {
+        "id": 279,
+        "market_name": "KAS/IRT",
+        "quote_coin_decimal": 0,
+        "base_coin_decimal": 1,
+        "each_price": "6102.0000000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "50000",
+        "max_leverage": "6.0",
+        "margin_profit_retention_fee": "0.000",
+        "margin_order_expire_days": 30,
+        "min_long_margin_leverage": "1.5",
+        "min_short_margin_leverage": "1.0",
+        "max_long_margin_leverage": "6.0",
+        "max_short_margin_leverage": "6.0",
+        "base_coin": {
+          "symbol": "KAS",
+          "name": "Kaspa",
+          "fa_name": "کاسپا",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/Kaspa - KAS.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "141571",
+          "quote_volume": "865719505",
+          "change_percent": "-4.29",
+          "change_amount": "-274",
+          "min_price": "6087",
+          "max_price": "6388",
+          "first_price": "6378",
+          "last_price": "6104"
+        }
+      },
+      {
+        "id": 18,
+        "market_name": "ADA/IRT",
+        "quote_coin_decimal": 0,
+        "base_coin_decimal": 2,
+        "each_price": "36712.0000000000000000",
+        "auth_required": false,
+        "is_favorite": false,
+        "total_min": "50000",
+        "max_leverage": "10.0",
+        "margin_profit_retention_fee": "0.000",
+        "margin_order_expire_days": 30,
+        "min_long_margin_leverage": "1.5",
+        "min_short_margin_leverage": "1.0",
+        "max_long_margin_leverage": "10.0",
+        "max_short_margin_leverage": "10.0",
+        "base_coin": {
+          "symbol": "ADA",
+          "name": "Cardano",
+          "fa_name": "کاردانو",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/Cardano - ADA.png",
+          "coin_type": 0
+        },
+        "quote_coin": {
+          "symbol": "IRT",
+          "name": "Toman",
+          "fa_name": "تومان",
+          "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+          "coin_type": 1
+        },
+        "margin_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "bot_order_status": {
+          "index": 1,
+          "name": "فعال"
+        },
+        "badge": {
+          "index": 1,
+          "fa_name": "عادی",
+          "en_name": "Normal",
+          "description": null
+        },
+        "market_24h_information": {
+          "base_volume": "19343.19",
+          "quote_volume": "739770195",
+          "change_percent": "-5.45",
+          "change_amount": "-2119",
+          "min_price": "36601",
+          "max_price": "39120",
+          "first_price": "38831",
+          "last_price": "36712"
+        }
+      }
+    ]
+  }
+}

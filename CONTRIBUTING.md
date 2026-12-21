@@ -14,7 +14,6 @@ Removed from this repo (do not re-add without reactivating in the platform):
 
 | Slug | Reason | Approx. platform date |
 |------|--------|------------------------|
-| `okex` | closed (`status: -1`) | 2024-02-17 |
 | `rabincash` | limited (`status: 0`); volume API gone | 2024-02-17 |
 | `phinix` | closed (`status: -1`) | 2024-05-08 |
 | `citex`, `coinnik`, `exbito` | closed earlier; never restored here | 2024 |

@@ -1406,12 +1406,12 @@ var init_AxiosError = __esm({
     init_AxiosHeaders();
     REDACTED = "[REDACTED ****]";
     AxiosError = class _AxiosError extends Error {
-      static from(error, code, config2, request17, response, customProps) {
+      static from(error, code, config2, request16, response, customProps) {
         let message = error.message;
         if (!message && utils_default.isArray(error.errors) && error.errors.length) {
           message = aggregateErrorMessage(error);
         }
-        const axiosError = new _AxiosError(message, code || error.code, config2, request17, response);
+        const axiosError = new _AxiosError(message, code || error.code, config2, request16, response);
         Object.defineProperty(axiosError, "cause", {
           __proto__: null,
           value: error,
@@ -1437,7 +1437,7 @@ var init_AxiosError = __esm({
        *
        * @returns {Error} The created error.
        */
-      constructor(message, code, config2, request17, response) {
+      constructor(message, code, config2, request16, response) {
         super(message);
         Object.defineProperty(this, "message", {
           // Null-proto descriptor so a polluted Object.prototype.get cannot turn
@@ -1452,7 +1452,7 @@ var init_AxiosError = __esm({
         this.isAxiosError = true;
         code && (this.code = code);
         config2 && (this.config = config2);
-        request17 && (this.request = request17);
+        request16 && (this.request = request16);
         if (response) {
           this.response = response;
           this.status = response.status;
@@ -11710,7 +11710,7 @@ var require_form_data = __commonJS({
       });
     };
     FormData3.prototype.submit = function(params, cb) {
-      var request17;
+      var request16;
       var options;
       var defaults2 = { method: "post" };
       if (typeof params === "string") {
@@ -11729,9 +11729,9 @@ var require_form_data = __commonJS({
       }
       options.headers = this.getHeaders(params.headers);
       if (options.protocol === "https:") {
-        request17 = https3.request(options);
+        request16 = https3.request(options);
       } else {
-        request17 = http3.request(options);
+        request16 = http3.request(options);
       }
       this.getLength(function(err, length) {
         if (err && err !== "Unknown stream") {
@@ -11739,22 +11739,22 @@ var require_form_data = __commonJS({
           return;
         }
         if (length) {
-          request17.setHeader("Content-Length", length);
+          request16.setHeader("Content-Length", length);
         }
-        this.pipe(request17);
+        this.pipe(request16);
         if (cb) {
           var onResponse;
           var callback = function(error, responce) {
-            request17.removeListener("error", callback);
-            request17.removeListener("response", onResponse);
+            request16.removeListener("error", callback);
+            request16.removeListener("response", onResponse);
             return cb.call(this, error, responce);
           };
           onResponse = callback.bind(this, null);
-          request17.on("error", callback);
-          request17.on("response", onResponse);
+          request16.on("error", callback);
+          request16.on("response", onResponse);
         }
       }.bind(this));
-      return request17;
+      return request16;
     };
     FormData3.prototype._error = function(err) {
       if (!this.error) {
@@ -12571,8 +12571,8 @@ var init_CanceledError = __esm({
        *
        * @returns {CanceledError} The created error.
        */
-      constructor(message, config2, request17) {
-        super(message == null ? "canceled" : message, AxiosError_default.ERR_CANCELED, config2, request17);
+      constructor(message, config2, request16) {
+        super(message == null ? "canceled" : message, AxiosError_default.ERR_CANCELED, config2, request16);
         this.name = "CanceledError";
         this.__CANCEL__ = true;
       }
@@ -13902,7 +13902,7 @@ var require_debug = __commonJS({
 var require_follow_redirects = __commonJS({
   "node_modules/follow-redirects/index.js"(exports2, module2) {
     var url2 = require("url");
-    var URL21 = url2.URL;
+    var URL25 = url2.URL;
     var http3 = require("http");
     var https3 = require("https");
     var Writable = require("stream").Writable;
@@ -13918,7 +13918,7 @@ var require_follow_redirects = __commonJS({
     })();
     var useNativeURL = false;
     try {
-      assert(new URL21(""));
+      assert(new URL25(""));
     } catch (error) {
       useNativeURL = error.code === "ERR_INVALID_URL";
     }
@@ -14158,10 +14158,10 @@ var require_follow_redirects = __commonJS({
         var scheme = protocol.slice(0, -1);
         this._options.agent = this._options.agents[scheme];
       }
-      var request17 = this._currentRequest = nativeProtocol.request(this._options, this._onNativeResponse);
-      request17._redirectable = this;
+      var request16 = this._currentRequest = nativeProtocol.request(this._options, this._onNativeResponse);
+      request16._redirectable = this;
       for (var event of events) {
-        request17.on(event, eventHandlers[event]);
+        request16.on(event, eventHandlers[event]);
       }
       this._currentUrl = /^\//.test(this._options.path) ? url2.format(this._options) : (
         // When making a request to a proxy, […]
@@ -14173,16 +14173,16 @@ var require_follow_redirects = __commonJS({
         var self2 = this;
         var buffers = this._requestBodyBuffers;
         (function writeNext(error) {
-          if (request17 === self2._currentRequest) {
+          if (request16 === self2._currentRequest) {
             if (error) {
               self2.emit("error", error);
             } else if (i < buffers.length) {
               var buffer = buffers[i++];
-              if (!request17.finished) {
-                request17.write(buffer.data, buffer.encoding, writeNext);
+              if (!request16.finished) {
+                request16.write(buffer.data, buffer.encoding, writeNext);
               }
             } else if (self2._ended) {
-              request17.end();
+              request16.end();
             }
           }
         })();
@@ -14264,7 +14264,7 @@ var require_follow_redirects = __commonJS({
         var protocol = scheme + ":";
         var nativeProtocol = nativeProtocols[protocol] = protocols[scheme];
         var wrappedProtocol = exports3[scheme] = Object.create(nativeProtocol);
-        function request17(input, options, callback) {
+        function request16(input, options, callback) {
           if (isURL(input)) {
             input = spreadUrlObject(input);
           } else if (isString2(input)) {
@@ -14296,7 +14296,7 @@ var require_follow_redirects = __commonJS({
           return wrappedRequest;
         }
         Object.defineProperties(wrappedProtocol, {
-          request: { value: request17, configurable: true, enumerable: true, writable: true },
+          request: { value: request16, configurable: true, enumerable: true, writable: true },
           get: { value: get, configurable: true, enumerable: true, writable: true }
         });
       });
@@ -14307,7 +14307,7 @@ var require_follow_redirects = __commonJS({
     function parseUrl2(input) {
       var parsed;
       if (useNativeURL) {
-        parsed = new URL21(input);
+        parsed = new URL25(input);
       } else {
         parsed = validateUrl(url2.parse(input));
         if (!isString2(parsed.protocol)) {
@@ -14317,7 +14317,7 @@ var require_follow_redirects = __commonJS({
       return parsed;
     }
     function resolveUrl(relative, base) {
-      return useNativeURL ? new URL21(relative, base) : parseUrl2(url2.resolve(base, relative));
+      return useNativeURL ? new URL25(relative, base) : parseUrl2(url2.resolve(base, relative));
     }
     function validateUrl(input) {
       if (/^\[/.test(input.hostname) && !/^\[[:0-9a-f]+\]$/i.test(input.hostname)) {
@@ -14374,12 +14374,12 @@ var require_follow_redirects = __commonJS({
       });
       return CustomError;
     }
-    function destroyRequest(request17, error) {
+    function destroyRequest(request16, error) {
       for (var event of events) {
-        request17.removeListener(event, eventHandlers[event]);
+        request16.removeListener(event, eventHandlers[event]);
       }
-      request17.on("error", noop2);
-      request17.destroy(error);
+      request16.on("error", noop2);
+      request16.destroy(error);
     }
     function isSubdomain(subdomain, domain) {
       assert(isString2(subdomain) && isString2(domain));
@@ -14399,7 +14399,7 @@ var require_follow_redirects = __commonJS({
       return typeof value === "object" && "length" in value;
     }
     function isURL(value) {
-      return URL21 && value instanceof URL21;
+      return URL25 && value instanceof URL25;
     }
     function escapeRegex(regex) {
       return regex.replace(/[\]\\/()*+?.$]/g, "\\$&");
@@ -16825,17 +16825,17 @@ var init_xhr = __esm({
           _config.cancelToken && _config.cancelToken.unsubscribe(onCanceled);
           _config.signal && _config.signal.removeEventListener("abort", onCanceled);
         }
-        let request17 = new XMLHttpRequest();
-        request17.open(_config.method.toUpperCase(), _config.url, true);
-        request17.timeout = _config.timeout;
+        let request16 = new XMLHttpRequest();
+        request16.open(_config.method.toUpperCase(), _config.url, true);
+        request16.timeout = _config.timeout;
         function onloadend(event) {
-          if (!request17) {
+          if (!request16) {
             return;
           }
-          if (request17.status === 0 && (parseProtocol(normalizeURLForProtocolCheck(_config.url)) || parseProtocol(platform_default.origin)) !== "file" && !(request17.responseURL && request17.responseURL.startsWith("file:"))) {
-            reject(new AxiosError_default("Request aborted", AxiosError_default.ECONNABORTED, config2, request17));
+          if (request16.status === 0 && (parseProtocol(normalizeURLForProtocolCheck(_config.url)) || parseProtocol(platform_default.origin)) !== "file" && !(request16.responseURL && request16.responseURL.startsWith("file:"))) {
+            reject(new AxiosError_default("Request aborted", AxiosError_default.ECONNABORTED, config2, request16));
             done();
-            request17 = null;
+            request16 = null;
             return;
           }
           try {
@@ -16849,20 +16849,20 @@ var init_xhr = __esm({
               throw err;
             });
           }
-          if (!request17) {
+          if (!request16) {
             return;
           }
           const responseHeaders = AxiosHeaders_default.from(
-            "getAllResponseHeaders" in request17 && request17.getAllResponseHeaders()
+            "getAllResponseHeaders" in request16 && request16.getAllResponseHeaders()
           );
-          const responseData = !responseType || responseType === "text" || responseType === "json" ? request17.responseText : request17.response;
+          const responseData = !responseType || responseType === "text" || responseType === "json" ? request16.responseText : request16.response;
           const response = {
             data: responseData,
-            status: request17.status,
-            statusText: request17.statusText,
+            status: request16.status,
+            statusText: request16.statusText,
             headers: responseHeaders,
             config: config2,
-            request: request17
+            request: request16
           };
           settle(
             function _resolve(value) {
@@ -16875,38 +16875,38 @@ var init_xhr = __esm({
             },
             response
           );
-          request17 = null;
+          request16 = null;
         }
-        if ("onloadend" in request17) {
-          request17.onloadend = onloadend;
+        if ("onloadend" in request16) {
+          request16.onloadend = onloadend;
         } else {
-          request17.onreadystatechange = function handleLoad() {
-            if (!request17 || request17.readyState !== 4) {
+          request16.onreadystatechange = function handleLoad() {
+            if (!request16 || request16.readyState !== 4) {
               return;
             }
-            if (request17.status === 0 && !(request17.responseURL && request17.responseURL.startsWith("file:"))) {
+            if (request16.status === 0 && !(request16.responseURL && request16.responseURL.startsWith("file:"))) {
               return;
             }
             setTimeout(onloadend);
           };
         }
-        request17.onabort = function handleAbort() {
-          if (!request17) {
+        request16.onabort = function handleAbort() {
+          if (!request16) {
             return;
           }
-          reject(new AxiosError_default("Request aborted", AxiosError_default.ECONNABORTED, config2, request17));
+          reject(new AxiosError_default("Request aborted", AxiosError_default.ECONNABORTED, config2, request16));
           done();
-          request17 = null;
+          request16 = null;
         };
-        request17.onerror = function handleError(event) {
+        request16.onerror = function handleError(event) {
           const msg = event && event.message ? event.message : "Network Error";
-          const err = new AxiosError_default(msg, AxiosError_default.ERR_NETWORK, config2, request17);
+          const err = new AxiosError_default(msg, AxiosError_default.ERR_NETWORK, config2, request16);
           err.event = event || null;
           reject(err);
           done();
-          request17 = null;
+          request16 = null;
         };
-        request17.ontimeout = function handleTimeout() {
+        request16.ontimeout = function handleTimeout() {
           let timeoutErrorMessage = _config.timeout ? "timeout of " + _config.timeout + "ms exceeded" : "timeout exceeded";
           const transitional2 = _config.transitional || transitional_default;
           if (_config.timeoutErrorMessage) {
@@ -16917,45 +16917,45 @@ var init_xhr = __esm({
               timeoutErrorMessage,
               transitional2.clarifyTimeoutError ? AxiosError_default.ETIMEDOUT : AxiosError_default.ECONNABORTED,
               config2,
-              request17
+              request16
             )
           );
           done();
-          request17 = null;
+          request16 = null;
         };
         requestData === void 0 && requestHeaders.setContentType(null);
-        if ("setRequestHeader" in request17) {
+        if ("setRequestHeader" in request16) {
           utils_default.forEach(toByteStringHeaderObject(requestHeaders), function setRequestHeader(val, key) {
-            request17.setRequestHeader(key, val);
+            request16.setRequestHeader(key, val);
           });
         }
         if (!utils_default.isUndefined(_config.withCredentials)) {
-          request17.withCredentials = !!_config.withCredentials;
+          request16.withCredentials = !!_config.withCredentials;
         }
         if (responseType && responseType !== "json") {
-          request17.responseType = _config.responseType;
+          request16.responseType = _config.responseType;
         }
         if (onDownloadProgress) {
           [downloadThrottled, flushDownload, flushDownloadWithEvent] = progressEventReducer(
             onDownloadProgress,
             true
           );
-          request17.addEventListener("progress", downloadThrottled);
+          request16.addEventListener("progress", downloadThrottled);
         }
-        if (onUploadProgress && request17.upload) {
+        if (onUploadProgress && request16.upload) {
           [uploadThrottled, flushUpload] = progressEventReducer(onUploadProgress);
-          request17.upload.addEventListener("progress", uploadThrottled);
-          request17.upload.addEventListener("loadend", flushUpload);
+          request16.upload.addEventListener("progress", uploadThrottled);
+          request16.upload.addEventListener("loadend", flushUpload);
         }
         if (_config.cancelToken || _config.signal) {
           onCanceled = (cancel) => {
-            if (!request17) {
+            if (!request16) {
               return;
             }
-            reject(!cancel || cancel.type ? new CanceledError_default(null, config2, request17) : cancel);
-            request17.abort();
+            reject(!cancel || cancel.type ? new CanceledError_default(null, config2, request16) : cancel);
+            request16.abort();
             done();
-            request17 = null;
+            request16 = null;
           };
           _config.cancelToken && _config.cancelToken.subscribe(onCanceled);
           if (_config.signal) {
@@ -16974,7 +16974,7 @@ var init_xhr = __esm({
           done();
           return;
         }
-        request17.send(requestData || null);
+        request16.send(requestData || null);
       });
     };
   }
@@ -17204,7 +17204,7 @@ var init_fetch = __esm({
       const encodeText = isFetchSupported && (typeof TextEncoder2 === "function" ? /* @__PURE__ */ ((encoder) => (str) => encoder.encode(str))(new TextEncoder2()) : async (str) => new Uint8Array(await new Request(str).arrayBuffer()));
       const supportsRequestStream = isRequestSupported && isReadableStreamSupported && test(() => {
         let duplexAccessed = false;
-        const request17 = new Request(platform_default.origin, {
+        const request16 = new Request(platform_default.origin, {
           body: new ReadableStream2(),
           method: "POST",
           get duplex() {
@@ -17212,9 +17212,9 @@ var init_fetch = __esm({
             return "half";
           }
         });
-        const hasContentType = request17.headers.has("Content-Type");
-        if (request17.body != null) {
-          request17.body.cancel();
+        const hasContentType = request16.headers.has("Content-Type");
+        if (request16.body != null) {
+          request16.body.cancel();
         }
         return duplexAccessed && !hasContentType;
       });
@@ -17292,7 +17292,7 @@ var init_fetch = __esm({
           [signal, cancelToken && cancelToken.toAbortSignal()],
           timeout
         );
-        let request17 = null;
+        let request16 = null;
         const unsubscribe = composedSignal && composedSignal.unsubscribe && (() => {
           composedSignal.unsubscribe();
         });
@@ -17302,7 +17302,7 @@ var init_fetch = __esm({
           "Request body larger than maxBodyLength limit",
           AxiosError_default.ERR_BAD_REQUEST,
           config2,
-          request17
+          request16
         );
         try {
           let auth = void 0;
@@ -17345,7 +17345,7 @@ var init_fetch = __esm({
                 "maxContentLength size of " + maxContentLength + " exceeded",
                 AxiosError_default.ERR_BAD_RESPONSE,
                 config2,
-                request17
+                request16
               );
             }
           }
@@ -17397,7 +17397,7 @@ var init_fetch = __esm({
               "Stream request bodies are not supported by the current fetch implementation",
               AxiosError_default.ERR_NOT_SUPPORT,
               config2,
-              request17
+              request16
             );
           }
           if (!utils_default.isString(withCredentials)) {
@@ -17447,8 +17447,8 @@ var init_fetch = __esm({
               safeFetchOptions.redirect = "manual";
             }
           }
-          request17 = isRequestSupported && new Request(url2, resolvedOptions);
-          let response = await (isRequestSupported ? _fetch(request17, safeFetchOptions) : _fetch(url2, resolvedOptions));
+          request16 = isRequestSupported && new Request(url2, resolvedOptions);
+          let response = await (isRequestSupported ? _fetch(request16, safeFetchOptions) : _fetch(url2, resolvedOptions));
           const responseHeaders = AxiosHeaders_default.from(response.headers);
           if (hasMaxContentLength) {
             const declaredLength = utils_default.toFiniteNumber(responseHeaders.getContentLength());
@@ -17457,7 +17457,7 @@ var init_fetch = __esm({
                 "maxContentLength size of " + maxContentLength + " exceeded",
                 AxiosError_default.ERR_BAD_RESPONSE,
                 config2,
-                request17
+                request16
               );
             }
           }
@@ -17481,7 +17481,7 @@ var init_fetch = __esm({
                     "maxContentLength size of " + maxContentLength + " exceeded",
                     AxiosError_default.ERR_BAD_RESPONSE,
                     config2,
-                    request17
+                    request16
                   );
                 }
               }
@@ -17516,7 +17516,7 @@ var init_fetch = __esm({
                 "maxContentLength size of " + maxContentLength + " exceeded",
                 AxiosError_default.ERR_BAD_RESPONSE,
                 config2,
-                request17
+                request16
               );
             }
           }
@@ -17528,7 +17528,7 @@ var init_fetch = __esm({
               status: response.status,
               statusText: response.statusText,
               config: config2,
-              request: request17
+              request: request16
             });
           });
         } catch (err) {
@@ -17536,7 +17536,7 @@ var init_fetch = __esm({
           if (composedSignal && composedSignal.aborted && composedSignal.reason instanceof AxiosError_default) {
             const canceledError = composedSignal.reason;
             canceledError.config = config2;
-            request17 && (canceledError.request = request17);
+            request16 && (canceledError.request = request16);
             if (err !== canceledError) {
               Object.defineProperty(canceledError, "cause", {
                 __proto__: null,
@@ -17549,11 +17549,11 @@ var init_fetch = __esm({
             throw canceledError;
           }
           if (pendingBodyError) {
-            request17 && !pendingBodyError.request && (pendingBodyError.request = request17);
+            request16 && !pendingBodyError.request && (pendingBodyError.request = request16);
             throw pendingBodyError;
           }
           if (err instanceof AxiosError_default) {
-            request17 && !err.request && (err.request = request17);
+            request16 && !err.request && (err.request = request16);
             throw err;
           }
           if (err && err.name === "TypeError" && /Load failed|fetch/i.test(err.message)) {
@@ -17561,7 +17561,7 @@ var init_fetch = __esm({
               "Network Error",
               AxiosError_default.ERR_NETWORK,
               config2,
-              request17,
+              request16,
               err && err.response
             );
             Object.defineProperty(networkError, "cause", {
@@ -17573,7 +17573,7 @@ var init_fetch = __esm({
             });
             throw networkError;
           }
-          throw AxiosError_default.from(err, err && err.code, config2, request17, err && err.response);
+          throw AxiosError_default.from(err, err && err.code, config2, request16, err && err.response);
         }
       };
     };
@@ -18078,11 +18078,11 @@ var init_CancelToken = __esm({
           };
           return promise;
         };
-        executor(function cancel(message, config2, request17) {
+        executor(function cancel(message, config2, request16) {
           if (token.reason) {
             return;
           }
-          token.reason = new CanceledError_default(message, config2, request17);
+          token.reason = new CanceledError_default(message, config2, request16);
           resolvePromise(token.reason);
         });
       }
@@ -18380,11 +18380,12 @@ var import_node_os = __toESM(require("node:os"), 1);
 var import_node_path = __toESM(require("node:path"), 1);
 var import_node_url = require("node:url");
 
-// scrapers/ariomex/scrape.js
+// scrapers/abantether/scrape.js
 var scrape_exports = {};
 __export(scrape_exports, {
   COIN_USE: () => COIN_USE,
   getLatest: () => getLatest,
+  parseAbantether: () => parseAbantether,
   scrape: () => scrape
 });
 var import_dayjs = __toESM(require_dayjs_min(), 1);
@@ -20853,16 +20854,62 @@ async function axiosRequestWithProxy({ method, url: url2, params = {}, data = {}
   }
 }
 
-// scrapers/ariomex/scrape.js
-var PLATFORM = "Ariomex";
-var BASE_URL = "https://data.ariomex.ir/exchange_data/markets_details";
-var MAX_ROWS = 200;
-var MAX_PAGES = 20;
+// scrapers/abantether/scrape.js
+var PLATFORM = "AbanTether";
+var URL2 = "https://api.abantether.ir/api/v2/manager/coins";
 var COIN_USE = "all";
 async function scrape($coins = []) {
   return await getLatest($coins);
 }
 async function getLatest($filterCoins = []) {
+  const data = await axiosRequest({ method: "get", url: URL2 });
+  if (!Array.isArray(data?.data) || data.data.length === 0) {
+    throw new Error("Response data is empty");
+  }
+  return parseAbantether(data.data, $filterCoins);
+}
+function parseAbantether($list, $coinsFilter = []) {
+  const date = (0, import_dayjs.default)();
+  return $list.filter((data) => {
+    if (!data?.symbol || data.coin_type !== "COIN" || !data.is_active) return false;
+    const symbol = String(data.symbol).toUpperCase();
+    return $coinsFilter.length === 0 || $coinsFilter.includes(symbol);
+  }).map((data) => ({
+    source: PLATFORM.toLowerCase(),
+    currency: "IRR",
+    symbol: String(data.symbol).toUpperCase(),
+    price: num((Number(data.price_buy) + Number(data.price_sell)) / 2, {
+      multiply: 10,
+      decimalPlaces: 8
+    }),
+    volume_1d: 0,
+    coin_volume_1d: 0,
+    change_1d: num(data.percent_change_24h, { decimalPlaces: 2 }),
+    last_update: {
+      date: date.toISOString(),
+      timestamp: date.unix(),
+      moment: date
+    }
+  })).filter((row) => row.price > 0);
+}
+
+// scrapers/ariomex/scrape.js
+var scrape_exports2 = {};
+__export(scrape_exports2, {
+  COIN_USE: () => COIN_USE2,
+  getLatest: () => getLatest2,
+  scrape: () => scrape2
+});
+var import_dayjs2 = __toESM(require_dayjs_min(), 1);
+var PLATFORM2 = "Ariomex";
+var BASE_URL = "https://data.ariomex.ir/exchange_data/markets_details";
+var MAX_ROWS = 200;
+var MAX_PAGES = 20;
+var COIN_USE2 = "all";
+async function scrape2($coins = []) {
+  return await getLatest2($coins);
+}
+async function getLatest2($filterCoins = []) {
   const data = await fetchAllPages();
   if (!data?.length) {
     throw new Error("Response data is empty");
@@ -20899,12 +20946,12 @@ function processList($list, $coinsFilter = []) {
     if (!data?.last_price) return false;
     return $coinsFilter.length === 0 || $coinsFilter.includes(String(data.base).toUpperCase());
   }).map((data) => {
-    const date = (0, import_dayjs.default)();
+    const date = (0, import_dayjs2.default)();
     const coinVolume = num(data.volume) || 0;
     const priceIRT = num(data.last_price) || 0;
     const volumeIRT = coinVolume * priceIRT;
     return {
-      source: PLATFORM.toLowerCase(),
+      source: PLATFORM2.toLowerCase(),
       currency: "IRR",
       symbol: data.base.toUpperCase(),
       price: num(data.last_price, { decimalPlaces: 8, multiply: 10 }) || 0,
@@ -20921,16 +20968,16 @@ function processList($list, $coinsFilter = []) {
 }
 
 // scrapers/arzpaya/scrape.js
-var scrape_exports2 = {};
-__export(scrape_exports2, {
-  COIN_USE: () => COIN_USE2,
-  getLatest: () => getLatest2,
-  scrape: () => scrape2
+var scrape_exports3 = {};
+__export(scrape_exports3, {
+  COIN_USE: () => COIN_USE3,
+  getLatest: () => getLatest3,
+  scrape: () => scrape3
 });
-var import_dayjs2 = __toESM(require_dayjs_min(), 1);
-var PLATFORM2 = "Arzpaya";
-var URL2 = "https://na1.arzpaya.com/orderbook/";
-var COIN_USE2 = "all";
+var import_dayjs3 = __toESM(require_dayjs_min(), 1);
+var PLATFORM3 = "Arzpaya";
+var URL3 = "https://na1.arzpaya.com/orderbook/";
+var COIN_USE3 = "all";
 var POPULAR_COINS = [
   "BTC",
   "ETH",
@@ -20944,19 +20991,19 @@ var POPULAR_COINS = [
   "SOL",
   "ADA"
 ];
-async function scrape2($coins = []) {
-  return await getLatest2($coins);
+async function scrape3($coins = []) {
+  return await getLatest3($coins);
 }
-async function getLatest2($filterCoins = []) {
+async function getLatest3($filterCoins = []) {
   const targetCoins = $filterCoins.length > 0 ? $filterCoins : POPULAR_COINS;
-  const date = (0, import_dayjs2.default)();
+  const date = (0, import_dayjs3.default)();
   const promises = targetCoins.filter((coin) => coin !== "IRT" && coin !== "IRR").map(async (coin) => {
     try {
       const data = await request(`buy/irt/${coin.toLowerCase()}`);
       if (data?.Data && Array.isArray(data.Data) && data.Data.length > 0) {
         const topBid = data.Data[0];
         return {
-          source: PLATFORM2.toLowerCase(),
+          source: PLATFORM3.toLowerCase(),
           currency: "IRR",
           symbol: coin.toUpperCase(),
           price: num(topBid.p ?? topBid.P, { multiply: 10, decimalPlaces: 8 }) || 0,
@@ -20981,25 +21028,94 @@ async function getLatest2($filterCoins = []) {
 async function request($uri, $params = {}) {
   const result = await axiosRequest({
     method: "get",
-    url: URL2 + $uri,
+    url: URL3 + $uri,
     params: $params
   });
   return result;
 }
 
+// scrapers/balinex/scrape.js
+var scrape_exports4 = {};
+__export(scrape_exports4, {
+  COIN_USE: () => COIN_USE4,
+  getLatest: () => getLatest4,
+  parseBalinex: () => parseBalinex,
+  scrape: () => scrape4
+});
+var import_dayjs4 = __toESM(require_dayjs_min(), 1);
+var PLATFORM4 = "Balinex";
+var URL4 = "https://api.balinex.com/landing/v3/markets";
+var LIMIT = 500;
+var BODY = {
+  sortMarkets: "MOST_VOLUME",
+  filterLabels: [],
+  search: "",
+  favorite: false,
+  sort: [],
+  populate: [],
+  query: []
+};
+var COIN_USE4 = "all";
+async function scrape4($coins = []) {
+  return await getLatest4($coins);
+}
+async function getLatest4($filterCoins = []) {
+  const all3 = [];
+  let offset = 0;
+  while (true) {
+    const response = await axiosRequest({
+      method: "post",
+      url: `${URL4}/${offset}/${LIMIT}`,
+      data: BODY
+    });
+    const items = response?.result?.items;
+    if (!Array.isArray(items) || items.length === 0) break;
+    all3.push(...items);
+    offset += items.length;
+    if (offset >= (Number(response.result.total) || 0)) break;
+  }
+  if (!all3.length) {
+    throw new Error("Response data is empty");
+  }
+  return parseBalinex(all3, $filterCoins);
+}
+function parseBalinex($list, $coinsFilter = []) {
+  const date = (0, import_dayjs4.default)();
+  return $list.filter((data) => {
+    if (data?.quoteCurrency !== "IRT" || data?.enabled === false || !data?.baseCurrency) {
+      return false;
+    }
+    const symbol = String(data.baseCurrency).toUpperCase();
+    return $coinsFilter.length === 0 || $coinsFilter.includes(symbol);
+  }).map((data) => ({
+    source: PLATFORM4.toLowerCase(),
+    currency: "IRR",
+    symbol: String(data.baseCurrency).toUpperCase(),
+    price: num(data.price, { multiply: 10, decimalPlaces: 8 }),
+    volume_1d: num(data.volume, { roundUp: true, multiply: 10 }),
+    coin_volume_1d: num(data.volume24h),
+    change_1d: num(data.percentChange24h, { decimalPlaces: 2 }),
+    last_update: {
+      date: date.toISOString(),
+      timestamp: date.unix(),
+      moment: date
+    }
+  })).filter((row) => row.price > 0);
+}
+
 // scrapers/bidarz/scrape.js
-var scrape_exports3 = {};
-__export(scrape_exports3, {
-  COIN_USE: () => COIN_USE3,
-  getLatest: () => getLatest3,
+var scrape_exports5 = {};
+__export(scrape_exports5, {
+  COIN_USE: () => COIN_USE5,
+  getLatest: () => getLatest5,
   parsePage: () => parsePage,
-  scrape: () => scrape3
+  scrape: () => scrape5
 });
 init_axios2();
-var import_dayjs3 = __toESM(require_dayjs_min(), 1);
-var PLATFORM3 = "Bidarz";
-var URL3 = "https://bidarz.ir/price/";
-var COIN_USE3 = "all";
+var import_dayjs5 = __toESM(require_dayjs_min(), 1);
+var PLATFORM5 = "Bidarz";
+var URL5 = "https://bidarz.ir/price/";
+var COIN_USE5 = "all";
 var POPULAR_COINS2 = [
   "BTC",
   "ETH",
@@ -21014,14 +21130,14 @@ var POPULAR_COINS2 = [
   "ADA"
 ];
 var MIN_PRICE_TOMAN = 100;
-async function scrape3($coins = []) {
-  return await getLatest3($coins);
+async function scrape5($coins = []) {
+  return await getLatest5($coins);
 }
-async function getLatest3($filterCoins = []) {
+async function getLatest5($filterCoins = []) {
   const targetCoins = $filterCoins.length > 0 ? $filterCoins : POPULAR_COINS2;
   const promises = targetCoins.filter((coin) => coin !== "IRT" && coin !== "IRR").map(async (coin) => {
     try {
-      const response = await axios_default.get(URL3 + coin.toLowerCase(), {
+      const response = await axios_default.get(URL5 + coin.toLowerCase(), {
         headers: {
           "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36",
           Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
@@ -21047,9 +21163,9 @@ function parsePage($html, $coin) {
   const priceToman = field("last");
   if (priceToman < MIN_PRICE_TOMAN || field("max24h") <= 0) return null;
   const volumeToman = field("volume24h");
-  const date = (0, import_dayjs3.default)();
+  const date = (0, import_dayjs5.default)();
   return {
-    source: PLATFORM3.toLowerCase(),
+    source: PLATFORM5.toLowerCase(),
     currency: "IRR",
     symbol: $coin.toUpperCase(),
     price: num(priceToman, { multiply: 10, decimalPlaces: 8 }),
@@ -21065,21 +21181,85 @@ function parsePage($html, $coin) {
   };
 }
 
-// scrapers/bitimen/scrape.js
-var scrape_exports4 = {};
-__export(scrape_exports4, {
-  COIN_USE: () => COIN_USE4,
-  getLatest: () => getLatest4,
-  scrape: () => scrape4
+// scrapers/bit24/scrape.js
+var scrape_exports6 = {};
+__export(scrape_exports6, {
+  COIN_USE: () => COIN_USE6,
+  getLatest: () => getLatest6,
+  parseBit24: () => parseBit24,
+  scrape: () => scrape6
 });
-var import_dayjs4 = __toESM(require_dayjs_min(), 1);
-var PLATFORM4 = "Bitimen";
-var URL4 = "https://api2.bitimen.com/api/market/stats?quote_asset=IRT";
-var COIN_USE4 = "all";
-async function scrape4($coins = []) {
-  return await getLatest4($coins);
+var import_dayjs6 = __toESM(require_dayjs_min(), 1);
+var PLATFORM6 = "Bit24";
+var URL6 = "https://pro.bit24.cash/api/v3/markets";
+var COIN_USE6 = "all";
+async function scrape6($coins = []) {
+  return await getLatest6($coins);
 }
-async function getLatest4($filterCoins = []) {
+async function getLatest6($filterCoins = []) {
+  const all3 = [];
+  let page = 1;
+  let lastPage = 1;
+  do {
+    const response = await axiosRequest({
+      method: "get",
+      url: URL6,
+      params: { per_page: 100, page }
+    });
+    const results = response?.data?.results;
+    if (!Array.isArray(results) || results.length === 0) break;
+    all3.push(...results);
+    lastPage = Number(response.data.last_page) || 1;
+    page += 1;
+  } while (page <= lastPage);
+  if (!all3.length) {
+    throw new Error("Response data is empty");
+  }
+  return parseBit24(all3, $filterCoins);
+}
+function parseBit24($list, $coinsFilter = []) {
+  const date = (0, import_dayjs6.default)();
+  return $list.filter((data) => {
+    if (data?.quote_coin?.symbol !== "IRT" || !data?.base_coin?.symbol) return false;
+    const symbol = String(data.base_coin.symbol).toUpperCase();
+    return $coinsFilter.length === 0 || $coinsFilter.includes(symbol);
+  }).map((data) => {
+    const info = data.market_24h_information || {};
+    return {
+      source: PLATFORM6.toLowerCase(),
+      currency: "IRR",
+      symbol: String(data.base_coin.symbol).toUpperCase(),
+      price: num(Number(info.last_price) || Number(data.each_price) || 0, {
+        multiply: 10,
+        decimalPlaces: 8
+      }),
+      volume_1d: num(info.quote_volume, { roundUp: true, multiply: 10 }),
+      coin_volume_1d: num(info.base_volume),
+      change_1d: num(info.change_percent, { decimalPlaces: 2 }),
+      last_update: {
+        date: date.toISOString(),
+        timestamp: date.unix(),
+        moment: date
+      }
+    };
+  }).filter((row) => row.price > 0);
+}
+
+// scrapers/bitimen/scrape.js
+var scrape_exports7 = {};
+__export(scrape_exports7, {
+  COIN_USE: () => COIN_USE7,
+  getLatest: () => getLatest7,
+  scrape: () => scrape7
+});
+var import_dayjs7 = __toESM(require_dayjs_min(), 1);
+var PLATFORM7 = "Bitimen";
+var URL7 = "https://api2.bitimen.com/api/market/stats?quote_asset=IRT";
+var COIN_USE7 = "all";
+async function scrape7($coins = []) {
+  return await getLatest7($coins);
+}
+async function getLatest7($filterCoins = []) {
   const data = await request2("", {});
   if (!data || typeof data !== "object" || Object.keys(data).length === 0) {
     throw new Error("Response data is empty");
@@ -21089,7 +21269,7 @@ async function getLatest4($filterCoins = []) {
 async function request2($uri, $params = {}) {
   const result = await axiosRequest({
     method: "get",
-    url: URL4 + $uri,
+    url: URL7 + $uri,
     params: $params
   });
   return result;
@@ -21102,7 +21282,7 @@ function processList2($list, $coinsFilter = []) {
     return $coinsFilter.length === 0 || $coinsFilter.includes(symbol);
   }).map((key) => {
     const data = $list[key];
-    const date = (0, import_dayjs4.default)();
+    const date = (0, import_dayjs7.default)();
     const symbol = data.base_asset_ticker.toUpperCase();
     const rawPrice = data.last_price || data.best_bid_raw || 0;
     const rawVol = (data.volume || "").replace(/,/g, "");
@@ -21110,7 +21290,7 @@ function processList2($list, $coinsFilter = []) {
     const volume_1d = num(rawVol, { multiply: 10, roundUp: true }) || 0;
     const coinVolume = price > 0 ? num(volume_1d, { divide: price, decimalPlaces: 4 }) || 0 : 0;
     return {
-      source: PLATFORM4.toLowerCase(),
+      source: PLATFORM7.toLowerCase(),
       currency: "IRR",
       symbol,
       price,
@@ -21127,20 +21307,20 @@ function processList2($list, $coinsFilter = []) {
 }
 
 // scrapers/bitmax/scrape.js
-var scrape_exports5 = {};
-__export(scrape_exports5, {
-  COIN_USE: () => COIN_USE5,
-  getLatest: () => getLatest5,
-  scrape: () => scrape5
+var scrape_exports8 = {};
+__export(scrape_exports8, {
+  COIN_USE: () => COIN_USE8,
+  getLatest: () => getLatest8,
+  scrape: () => scrape8
 });
-var import_dayjs5 = __toESM(require_dayjs_min(), 1);
-var PLATFORM5 = "BitMax";
-var URL5 = "https://api.bitmax.ir/";
-var COIN_USE5 = "all";
-async function scrape5($coins = []) {
-  return await getLatest5($coins);
+var import_dayjs8 = __toESM(require_dayjs_min(), 1);
+var PLATFORM8 = "BitMax";
+var URL8 = "https://api.bitmax.ir/";
+var COIN_USE8 = "all";
+async function scrape8($coins = []) {
+  return await getLatest8($coins);
 }
-async function getLatest5($filterCoins = []) {
+async function getLatest8($filterCoins = []) {
   const data = await request3("watcher/price/alternative", {});
   if (!data || typeof data !== "object" || Object.keys(data).length === 0) {
     throw new Error("Response data is empty");
@@ -21150,7 +21330,7 @@ async function getLatest5($filterCoins = []) {
 async function request3($uri, $params = {}) {
   const result = await axiosRequest({
     method: "get",
-    url: URL5 + $uri,
+    url: URL8 + $uri,
     params: $params
   });
   if (result?.error) {
@@ -21167,9 +21347,9 @@ function processList3($data, $coinsFilter = []) {
     if (!data?.price_in_irt) return false;
     return $coinsFilter.length === 0 || $coinsFilter.includes(symbol.toUpperCase());
   }).map(([symbol, data]) => {
-    const date = (0, import_dayjs5.default)();
+    const date = (0, import_dayjs8.default)();
     return {
-      source: PLATFORM5.toLowerCase(),
+      source: PLATFORM8.toLowerCase(),
       currency: "IRR",
       symbol: symbol.toUpperCase(),
       // * 10 to convert to IRR (price_in_irt is in Toman)
@@ -21197,21 +21377,21 @@ function priceUSDT($data) {
 }
 
 // scrapers/bitpin/scrape.js
-var scrape_exports6 = {};
-__export(scrape_exports6, {
-  COIN_USE: () => COIN_USE6,
-  getLatest: () => getLatest6,
-  scrape: () => scrape6
+var scrape_exports9 = {};
+__export(scrape_exports9, {
+  COIN_USE: () => COIN_USE9,
+  getLatest: () => getLatest9,
+  scrape: () => scrape9
 });
-var import_dayjs6 = __toESM(require_dayjs_min(), 1);
-var PLATFORM6 = "Bitpin";
-var URL6 = "https://api.bitpin.ir/v1/";
+var import_dayjs9 = __toESM(require_dayjs_min(), 1);
+var PLATFORM9 = "Bitpin";
+var URL9 = "https://api.bitpin.ir/v1/";
 var MAX_PAGES2 = 50;
-var COIN_USE6 = "all";
-async function scrape6($coins = []) {
-  return await getLatest6($coins);
+var COIN_USE9 = "all";
+async function scrape9($coins = []) {
+  return await getLatest9($coins);
 }
-async function getLatest6($filterCoins = []) {
+async function getLatest9($filterCoins = []) {
   const data = await fetchAllMarkets();
   if (!data?.length) {
     throw new Error("Response data is empty");
@@ -21225,7 +21405,7 @@ async function fetchAllMarkets() {
   for (let i = 0; i < MAX_PAGES2; i++) {
     const result = nextUrl ? await axiosRequest({ method: "get", url: nextUrl }) : await axiosRequest({
       method: "get",
-      url: `${URL6}mkt/markets/`,
+      url: `${URL9}mkt/markets/`,
       params: page > 1 ? { page } : {}
     });
     if (!result?.results || !Array.isArray(result.results)) {
@@ -21253,9 +21433,9 @@ function processList4($list, $coinsFilter = []) {
     const code = String(data.currency1.code || "").toUpperCase();
     return $coinsFilter.length === 0 || $coinsFilter.includes(code);
   }).map((data) => {
-    const date = data?.internal_price_info?.created_at ? import_dayjs6.default.unix(num(data.internal_price_info.created_at, { roundUp: true })) : (0, import_dayjs6.default)();
+    const date = data?.internal_price_info?.created_at ? import_dayjs9.default.unix(num(data.internal_price_info.created_at, { roundUp: true })) : (0, import_dayjs9.default)();
     return {
-      source: PLATFORM6.toLowerCase(),
+      source: PLATFORM9.toLowerCase(),
       currency: "IRR",
       symbol: data.currency1.code.toUpperCase(),
       price: num(data.order_book_info.price, { decimalPlaces: 8, multiply: 10 }) || 0,
@@ -21272,26 +21452,26 @@ function processList4($list, $coinsFilter = []) {
 }
 
 // scrapers/coinmarketcap/scrape.js
-var scrape_exports7 = {};
-__export(scrape_exports7, {
-  COIN_USE: () => COIN_USE7,
+var scrape_exports10 = {};
+__export(scrape_exports10, {
+  COIN_USE: () => COIN_USE10,
   getGainers: () => getGainers,
   getGlobalMetrics: () => getGlobalMetrics,
-  getLatest: () => getLatest7,
+  getLatest: () => getLatest10,
   getLosers: () => getLosers,
-  scrape: () => scrape7
+  scrape: () => scrape10
 });
-var import_dayjs7 = __toESM(require_dayjs_min(), 1);
-var PLATFORM7 = "CoinMarketCap";
-var URL7 = "https://pro-api.coinmarketcap.com/v1/";
+var import_dayjs10 = __toESM(require_dayjs_min(), 1);
+var PLATFORM10 = "CoinMarketCap";
+var URL10 = "https://pro-api.coinmarketcap.com/v1/";
 function getKeys() {
   return process.env.COINMARKETCAP_API_KEY ? process.env.COINMARKETCAP_API_KEY.split(",").map((key) => key.trim()).filter(Boolean) : [];
 }
-var COIN_USE7 = "all";
-async function scrape7($coins = []) {
-  return await getLatest7(200, $coins);
+var COIN_USE10 = "all";
+async function scrape10($coins = []) {
+  return await getLatest10(200, $coins);
 }
-async function getLatest7($limit = 200, $filterCoins = []) {
+async function getLatest10($limit = 200, $filterCoins = []) {
   const data = await request4("cryptocurrency/listings/latest", {
     start: 1,
     limit: $limit,
@@ -21338,7 +21518,7 @@ async function getGlobalMetrics() {
   return {
     last_update: {
       date: data.last_updated,
-      timestamp: (0, import_dayjs7.default)(data.last_updated).unix()
+      timestamp: (0, import_dayjs10.default)(data.last_updated).unix()
     },
     dominance: {
       btc: data.btc_dominance,
@@ -21354,7 +21534,7 @@ async function request4($uri, $params = {}) {
   }
   const result = await axiosRequest({
     method: "get",
-    url: URL7 + $uri,
+    url: URL10 + $uri,
     params: $params,
     headers: {
       "X-CMC_PRO_API_KEY": keys[Math.floor(Math.random() * keys.length)]
@@ -21378,9 +21558,9 @@ function processList5($list, $coinsFilter = []) {
     const symbol = data.symbol.toUpperCase();
     const quoteUSD = data.quote.USD;
     const price = num(quoteUSD.price, { decimalPlaces: 8 }) || 0;
-    const date = (0, import_dayjs7.default)(data.last_updated);
+    const date = (0, import_dayjs10.default)(data.last_updated);
     const transformed = {
-      source: PLATFORM7.toLowerCase(),
+      source: PLATFORM10.toLowerCase(),
       id: data.id,
       currency: "USD",
       name: data.name,
@@ -21413,16 +21593,16 @@ function processList5($list, $coinsFilter = []) {
 }
 
 // scrapers/coinpaprika/scrape.js
-var scrape_exports8 = {};
-__export(scrape_exports8, {
-  COIN_USE: () => COIN_USE8,
-  scrape: () => scrape8
+var scrape_exports11 = {};
+__export(scrape_exports11, {
+  COIN_USE: () => COIN_USE11,
+  scrape: () => scrape11
 });
-var import_dayjs8 = __toESM(require_dayjs_min(), 1);
-var PLATFORM8 = "CoinPaprika";
-var URL8 = "https://api.coinpaprika.com/v1/tickers";
-var COIN_USE8 = "all";
-async function scrape8($filterCoins = []) {
+var import_dayjs11 = __toESM(require_dayjs_min(), 1);
+var PLATFORM11 = "CoinPaprika";
+var URL11 = "https://api.coinpaprika.com/v1/tickers";
+var COIN_USE11 = "all";
+async function scrape11($filterCoins = []) {
   const data = await request5();
   if (!Array.isArray(data) || data.length === 0) {
     throw new Error("CoinPaprika: empty tickers");
@@ -21430,7 +21610,7 @@ async function scrape8($filterCoins = []) {
   return processList6(data, $filterCoins);
 }
 async function request5() {
-  return await axiosRequest({ method: "get", url: URL8 });
+  return await axiosRequest({ method: "get", url: URL11 });
 }
 function pickBySymbol($list) {
   const canonicalId = {
@@ -21462,10 +21642,10 @@ function processList6($list, $coinsFilter = []) {
     const quote = t?.quotes?.USD;
     if (!quote) continue;
     const price = num(quote.price, { decimalPlaces: 8 }) || 0;
-    const date = (0, import_dayjs8.default)(t.last_updated);
+    const date = (0, import_dayjs11.default)(t.last_updated);
     const coinVolume = price > 0 ? num(quote.volume_24h, { divide: price, decimalPlaces: 4 }) || 0 : 0;
     out.push({
-      source: PLATFORM8.toLowerCase(),
+      source: PLATFORM11.toLowerCase(),
       id: t.id,
       currency: "USD",
       name: t.name,
@@ -21490,20 +21670,20 @@ function processList6($list, $coinsFilter = []) {
 }
 
 // scrapers/exir/scrape.js
-var scrape_exports9 = {};
-__export(scrape_exports9, {
-  COIN_USE: () => COIN_USE9,
-  getLatest: () => getLatest8,
-  scrape: () => scrape9
+var scrape_exports12 = {};
+__export(scrape_exports12, {
+  COIN_USE: () => COIN_USE12,
+  getLatest: () => getLatest11,
+  scrape: () => scrape12
 });
-var import_dayjs9 = __toESM(require_dayjs_min(), 1);
-var PLATFORM9 = "Exir";
-var URL9 = "https://api.exir.io/v2/";
-var COIN_USE9 = "all";
-async function scrape9($coins = []) {
-  return await getLatest8($coins);
+var import_dayjs12 = __toESM(require_dayjs_min(), 1);
+var PLATFORM12 = "Exir";
+var URL12 = "https://api.exir.io/v2/";
+var COIN_USE12 = "all";
+async function scrape12($coins = []) {
+  return await getLatest11($coins);
 }
-async function getLatest8($filterCoins = []) {
+async function getLatest11($filterCoins = []) {
   const data = await request6("ticker/all", {});
   if (!Object.keys(data).length) {
     throw new Error("Response data is empty");
@@ -21513,7 +21693,7 @@ async function getLatest8($filterCoins = []) {
 async function request6($uri, $params = {}) {
   const result = await axiosRequest({
     method: "get",
-    url: URL9 + $uri,
+    url: URL12 + $uri,
     params: $params
   });
   if (!result) {
@@ -21535,10 +21715,10 @@ function processList7($list, $coinsFilter = []) {
     if (!data?.last) return false;
     return $coinsFilter.length === 0 || $coinsFilter.includes(data.symbol);
   }).map((data) => {
-    const date = (0, import_dayjs9.default)();
+    const date = (0, import_dayjs12.default)();
     const price = num(data.last || data.close, { multiply: 10, decimalPlaces: 8 }) || 0;
     return {
-      source: PLATFORM9.toLowerCase(),
+      source: PLATFORM12.toLowerCase(),
       currency: "IRR",
       symbol: data.symbol,
       price,
@@ -21555,20 +21735,20 @@ function processList7($list, $coinsFilter = []) {
 }
 
 // scrapers/hitobit/scrape.js
-var scrape_exports10 = {};
-__export(scrape_exports10, {
-  COIN_USE: () => COIN_USE10,
-  getLatest: () => getLatest9,
-  scrape: () => scrape10
+var scrape_exports13 = {};
+__export(scrape_exports13, {
+  COIN_USE: () => COIN_USE13,
+  getLatest: () => getLatest12,
+  scrape: () => scrape13
 });
-var import_dayjs10 = __toESM(require_dayjs_min(), 1);
-var PLATFORM10 = "Hitobit";
-var URL10 = "https://hitobit.com/hapi/exchange/v1/public/";
-var COIN_USE10 = "all";
-async function scrape10($coins = []) {
-  return await getLatest9($coins);
+var import_dayjs13 = __toESM(require_dayjs_min(), 1);
+var PLATFORM13 = "Hitobit";
+var URL13 = "https://hitobit.com/hapi/exchange/v1/public/";
+var COIN_USE13 = "all";
+async function scrape13($coins = []) {
+  return await getLatest12($coins);
 }
-async function getLatest9($filterCoins = []) {
+async function getLatest12($filterCoins = []) {
   const data = await request7("alltickers/24hr", {});
   if (!data?.length) {
     throw new Error("Response data is empty");
@@ -21578,7 +21758,7 @@ async function getLatest9($filterCoins = []) {
 async function request7($uri, $params = {}) {
   const result = await axiosRequest({
     method: "get",
-    url: URL10 + $uri,
+    url: URL13 + $uri,
     params: $params
   });
   if (result?.error) {
@@ -21595,9 +21775,9 @@ function processList8($list, $coinsFilter = []) {
     if (!data?.lastPrice) return false;
     return $coinsFilter.length === 0 || $coinsFilter.includes(data.baseCurrencySymbol.toUpperCase());
   }).map((data) => {
-    const date = (0, import_dayjs10.default)(data?.lastMarketInfoChangeDate || void 0);
+    const date = (0, import_dayjs13.default)(data?.lastMarketInfoChangeDate || void 0);
     return {
-      source: PLATFORM10.toLowerCase(),
+      source: PLATFORM13.toLowerCase(),
       currency: "IRR",
       symbol: data.baseCurrencySymbol.toUpperCase(),
       // * 10 to convert to IRR
@@ -21616,24 +21796,24 @@ function processList8($list, $coinsFilter = []) {
 }
 
 // scrapers/huluex/scrape.js
-var scrape_exports11 = {};
-__export(scrape_exports11, {
-  COIN_USE: () => COIN_USE11,
-  getLatest: () => getLatest10,
-  scrape: () => scrape11
+var scrape_exports14 = {};
+__export(scrape_exports14, {
+  COIN_USE: () => COIN_USE14,
+  getLatest: () => getLatest13,
+  scrape: () => scrape14
 });
-var import_dayjs11 = __toESM(require_dayjs_min(), 1);
-var PLATFORM11 = "Huluex";
-var URL11 = "https://api.huluex.com/api/";
-var COIN_USE11 = "all";
-async function scrape11($coins = []) {
-  const data = await getLatest10($coins);
+var import_dayjs14 = __toESM(require_dayjs_min(), 1);
+var PLATFORM14 = "Huluex";
+var URL14 = "https://api.huluex.com/api/";
+var COIN_USE14 = "all";
+async function scrape14($coins = []) {
+  const data = await getLatest13($coins);
   data.forEach((d) => {
-    d.source = PLATFORM11.toLowerCase();
+    d.source = PLATFORM14.toLowerCase();
   });
   return data;
 }
-async function getLatest10($filterCoins = []) {
+async function getLatest13($filterCoins = []) {
   const data = await request8("market/getCoinsPriceV3", {
     withGate: true,
     version: 4
@@ -21646,7 +21826,7 @@ async function getLatest10($filterCoins = []) {
 async function request8($uri, $params = {}) {
   const result = await axiosRequest({
     method: "get",
-    url: URL11 + $uri,
+    url: URL14 + $uri,
     params: $params
   });
   if (!result?.data) {
@@ -21660,7 +21840,7 @@ function processList9($list, $coinsFilter = []) {
     if (!data?.sellPrice && !data?.buyPrice) return false;
     return $coinsFilter.length === 0 || $coinsFilter.includes(data.symbol.toUpperCase());
   }).map((data) => {
-    const date = (0, import_dayjs11.default)();
+    const date = (0, import_dayjs14.default)();
     const price = num(data.sellPrice || data.buyPrice, {
       decimalPlaces: 8,
       multiply: 10
@@ -21689,20 +21869,20 @@ function priceUSDT2($list) {
 }
 
 // scrapers/kifpool/scrape.js
-var scrape_exports12 = {};
-__export(scrape_exports12, {
-  COIN_USE: () => COIN_USE12,
-  getLatest: () => getLatest11,
-  scrape: () => scrape12
+var scrape_exports15 = {};
+__export(scrape_exports15, {
+  COIN_USE: () => COIN_USE15,
+  getLatest: () => getLatest14,
+  scrape: () => scrape15
 });
-var import_dayjs12 = __toESM(require_dayjs_min(), 1);
-var PLATFORM12 = "KifPool";
-var URL12 = "https://api.kifpool.app/api/";
-var COIN_USE12 = "all";
-async function scrape12($coins = []) {
-  return await getLatest11($coins);
+var import_dayjs15 = __toESM(require_dayjs_min(), 1);
+var PLATFORM15 = "KifPool";
+var URL15 = "https://api.kifpool.app/api/";
+var COIN_USE15 = "all";
+async function scrape15($coins = []) {
+  return await getLatest14($coins);
 }
-async function getLatest11($filterCoins = []) {
+async function getLatest14($filterCoins = []) {
   let offset = 0;
   const limit = 200;
   const allData = [];
@@ -21730,7 +21910,7 @@ async function getLatest11($filterCoins = []) {
 async function request9($uri, $params = {}) {
   const result = await axiosRequest({
     method: "get",
-    url: URL12 + $uri,
+    url: URL15 + $uri,
     params: $params
   });
   if (!result) {
@@ -21743,14 +21923,14 @@ function processList10($list, $coinsFilter = []) {
     if (!data?.priceSellIRT && !data?.priceBuyIRT) return false;
     return $coinsFilter.length === 0 || $coinsFilter.includes(data.symbol.toUpperCase());
   }).map((data) => {
-    const date = data.updatedAt ? (0, import_dayjs12.default)(data.updatedAt) : (0, import_dayjs12.default)();
+    const date = data.updatedAt ? (0, import_dayjs15.default)(data.updatedAt) : (0, import_dayjs15.default)();
     const priceIRT = data.priceSellIRT || data.priceBuyIRT || 0;
     const price = num(priceIRT, { decimalPlaces: 8, multiply: 10 }) || 0;
     const volume_1d = num(data.volume, { roundUp: true, multiply: 10 }) || 0;
     const coin_volume_1d = priceIRT > 0 ? num(data.volume, { divide: priceIRT }) : 0;
     const change_1d = num(data.priceChangePercent, { decimalPlaces: 2 }) || 0;
     return {
-      source: PLATFORM12.toLowerCase(),
+      source: PLATFORM15.toLowerCase(),
       currency: "IRR",
       symbol: data.symbol.toUpperCase(),
       price,
@@ -21767,24 +21947,24 @@ function processList10($list, $coinsFilter = []) {
 }
 
 // scrapers/nobitex/scrape.js
-var scrape_exports13 = {};
-__export(scrape_exports13, {
-  COIN_USE: () => COIN_USE13,
-  getLatest: () => getLatest12,
-  scrape: () => scrape13
+var scrape_exports16 = {};
+__export(scrape_exports16, {
+  COIN_USE: () => COIN_USE16,
+  getLatest: () => getLatest15,
+  scrape: () => scrape16
 });
-var import_dayjs13 = __toESM(require_dayjs_min(), 1);
-var PLATFORM13 = "Nobitex";
-var URL13 = "https://apiv2.nobitex.ir/";
-var COIN_USE13 = "own";
-async function scrape13($coins) {
-  const data = await getLatest12($coins);
+var import_dayjs16 = __toESM(require_dayjs_min(), 1);
+var PLATFORM16 = "Nobitex";
+var URL16 = "https://apiv2.nobitex.ir/";
+var COIN_USE16 = "own";
+async function scrape16($coins) {
+  const data = await getLatest15($coins);
   data.forEach((d) => {
-    d.source = PLATFORM13.toLowerCase();
+    d.source = PLATFORM16.toLowerCase();
   });
   return data;
 }
-async function getLatest12($filterCoins = []) {
+async function getLatest15($filterCoins = []) {
   const data = await request10("market/stats", {
     dstCurrency: "rls"
   });
@@ -21798,7 +21978,7 @@ async function request10($uri, $params = {}) {
   try {
     result = await axiosRequest({
       method: "get",
-      url: URL13 + $uri,
+      url: URL16 + $uri,
       params: $params,
       headers: {
         Origin: "https://nobitex.ir",
@@ -21809,7 +21989,7 @@ async function request10($uri, $params = {}) {
   } catch (error) {
     const errorMsg = error?.response?.data?.message || error.message;
     logError(`Nobitex API error: ${errorMsg}`);
-    throw new Error(`Failed to send request to ${URL13 + $uri} server due to ${error.message}`);
+    throw new Error(`Failed to send request to ${URL16 + $uri} server due to ${error.message}`);
   }
   if (result?.status && result.status !== "ok") {
     throw new Error(`Invalid response status: ${result.status}`);
@@ -21829,7 +22009,7 @@ function processList11($list, $coinsFilter = []) {
     if (data.isClosed) return false;
     return $coinsFilter.length === 0 || $coinsFilter.includes(data.symbol);
   }).map((data) => {
-    const date = (0, import_dayjs13.default)();
+    const date = (0, import_dayjs16.default)();
     return {
       currency: "IRR",
       symbol: data.symbol,
@@ -21846,22 +22026,69 @@ function processList11($list, $coinsFilter = []) {
   });
 }
 
-// scrapers/ompfinex/scrape.js
-var scrape_exports14 = {};
-__export(scrape_exports14, {
-  COIN_USE: () => COIN_USE14,
-  getLatest: () => getLatest13,
-  parseMarkets: () => parseMarkets,
-  scrape: () => scrape14
+// scrapers/okex/scrape.js
+var scrape_exports17 = {};
+__export(scrape_exports17, {
+  COIN_USE: () => COIN_USE17,
+  getLatest: () => getLatest16,
+  parseOkex: () => parseOkex,
+  scrape: () => scrape17
 });
-var import_dayjs14 = __toESM(require_dayjs_min(), 1);
-var PLATFORM14 = "OMPFinex";
-var URL14 = "https://api.ompfinex.com/v1/market";
-var COIN_USE14 = "all";
-async function scrape14($coins = []) {
-  return await getLatest13($coins);
+var import_dayjs17 = __toESM(require_dayjs_min(), 1);
+var PLATFORM17 = "OKEX";
+var URL17 = "https://azapi.ok-ex.io/api/v1/asset/otc/tickers";
+var COIN_USE17 = "all";
+async function scrape17($coins = []) {
+  return await getLatest16($coins);
 }
-async function getLatest13($filterCoins = []) {
+async function getLatest16($filterCoins = []) {
+  const data = await axiosRequest({ method: "get", url: URL17 });
+  if (!Array.isArray(data) || data.length === 0) {
+    throw new Error("Response data is empty");
+  }
+  return parseOkex(data, $filterCoins);
+}
+function parseOkex($list, $coinsFilter = []) {
+  const date = (0, import_dayjs17.default)();
+  return $list.filter((data) => {
+    if (!data?.asset || !data.allowBuy && !data.allowSell) return false;
+    const symbol = String(data.asset).toUpperCase();
+    return $coinsFilter.length === 0 || $coinsFilter.includes(symbol);
+  }).map((data) => ({
+    source: PLATFORM17.toLowerCase(),
+    currency: "IRR",
+    symbol: String(data.asset).toUpperCase(),
+    price: num((Number(data.buyAmt) + Number(data.sellAmt)) / 2, {
+      multiply: 10,
+      decimalPlaces: 8
+    }),
+    volume_1d: 0,
+    coin_volume_1d: 0,
+    change_1d: num(data.priceChange, { decimalPlaces: 2 }),
+    last_update: {
+      date: date.toISOString(),
+      timestamp: date.unix(),
+      moment: date
+    }
+  })).filter((row) => row.price > 0);
+}
+
+// scrapers/ompfinex/scrape.js
+var scrape_exports18 = {};
+__export(scrape_exports18, {
+  COIN_USE: () => COIN_USE18,
+  getLatest: () => getLatest17,
+  parseMarkets: () => parseMarkets,
+  scrape: () => scrape18
+});
+var import_dayjs18 = __toESM(require_dayjs_min(), 1);
+var PLATFORM18 = "OMPFinex";
+var URL18 = "https://api.ompfinex.com/v1/market";
+var COIN_USE18 = "all";
+async function scrape18($coins = []) {
+  return await getLatest17($coins);
+}
+async function getLatest17($filterCoins = []) {
   const response = await request11("", {});
   const list = Array.isArray(response) ? response : response?.data || [];
   if (!Array.isArray(list) || list.length === 0) {
@@ -21872,7 +22099,7 @@ async function getLatest13($filterCoins = []) {
 async function request11($uri, $params = {}) {
   const result = await axiosRequest({
     method: "get",
-    url: URL14 + $uri,
+    url: URL18 + $uri,
     params: $params
   });
   return result;
@@ -21885,10 +22112,10 @@ function parseMarkets($list, $coinsFilter = []) {
     if (!symbol) return false;
     return $coinsFilter.length === 0 || $coinsFilter.includes(symbol);
   }).map((data) => {
-    const date = (0, import_dayjs14.default)();
+    const date = (0, import_dayjs18.default)();
     const symbol = data.base_currency.id.toUpperCase();
     return {
-      source: PLATFORM14.toLowerCase(),
+      source: PLATFORM18.toLowerCase(),
       currency: "IRR",
       symbol,
       price: num(data.last_price, { decimalPlaces: 8 }) || 0,
@@ -21905,31 +22132,31 @@ function parseMarkets($list, $coinsFilter = []) {
 }
 
 // scrapers/ramzinex/scrape.js
-var scrape_exports15 = {};
-__export(scrape_exports15, {
-  COIN_USE: () => COIN_USE15,
-  getLatest: () => getLatest14,
-  scrape: () => scrape15
+var scrape_exports19 = {};
+__export(scrape_exports19, {
+  COIN_USE: () => COIN_USE19,
+  getLatest: () => getLatest18,
+  scrape: () => scrape19
 });
-var import_dayjs15 = __toESM(require_dayjs_min(), 1);
-var PLATFORM15 = "Ramzinex";
-var URL15 = "https://publicapi.ramzinex.com/exchange/api/v1.0/";
-var COIN_USE15 = "all";
-async function scrape15($coins = []) {
-  const data = await getLatest14($coins);
+var import_dayjs19 = __toESM(require_dayjs_min(), 1);
+var PLATFORM19 = "Ramzinex";
+var URL19 = "https://publicapi.ramzinex.com/exchange/api/v1.0/";
+var COIN_USE19 = "all";
+async function scrape19($coins = []) {
+  const data = await getLatest18($coins);
   data.forEach((d) => {
-    d.source = PLATFORM15.toLowerCase();
+    d.source = PLATFORM19.toLowerCase();
   });
   return data;
 }
-async function getLatest14($filterCoins = []) {
+async function getLatest18($filterCoins = []) {
   const data = await request12("exchange/pairs", {});
   return processList12(data, $filterCoins);
 }
 async function request12($uri, $params = {}) {
   const result = await axiosRequest({
     method: "get",
-    url: URL15 + $uri,
+    url: URL19 + $uri,
     params: $params
   });
   if (!result?.data?.length) {
@@ -21943,7 +22170,7 @@ function processList12($list, $coinsFilter = []) {
     if (!data?.sell) return false;
     return $coinsFilter.length === 0 || $coinsFilter.includes(data.base_currency_symbol.en.toUpperCase());
   }).map((data) => {
-    const date = (0, import_dayjs15.default)();
+    const date = (0, import_dayjs19.default)();
     return {
       currency: "IRR",
       symbol: data.base_currency_symbol.en.toUpperCase(),
@@ -21961,20 +22188,20 @@ function processList12($list, $coinsFilter = []) {
 }
 
 // scrapers/saraf/scrape.js
-var scrape_exports16 = {};
-__export(scrape_exports16, {
-  COIN_USE: () => COIN_USE16,
-  getLatest: () => getLatest15,
-  scrape: () => scrape16
+var scrape_exports20 = {};
+__export(scrape_exports20, {
+  COIN_USE: () => COIN_USE20,
+  getLatest: () => getLatest19,
+  scrape: () => scrape20
 });
-var import_dayjs16 = __toESM(require_dayjs_min(), 1);
-var PLATFORM16 = "Saraf";
-var URL16 = "https://api.saraf.app/v3/prices/crypto";
-var COIN_USE16 = "all";
-async function scrape16($coins = []) {
-  return await getLatest15($coins);
+var import_dayjs20 = __toESM(require_dayjs_min(), 1);
+var PLATFORM20 = "Saraf";
+var URL20 = "https://api.saraf.app/v3/prices/crypto";
+var COIN_USE20 = "all";
+async function scrape20($coins = []) {
+  return await getLatest19($coins);
 }
-async function getLatest15($filterCoins = []) {
+async function getLatest19($filterCoins = []) {
   const items = await request13();
   if (!items?.length) {
     throw new Error("Response data is empty");
@@ -21984,7 +22211,7 @@ async function getLatest15($filterCoins = []) {
 async function request13() {
   const result = await axiosRequest({
     method: "get",
-    url: URL16
+    url: URL20
   });
   if (!result?.price?.Items) {
     throw new Error("Invalid response data");
@@ -21997,14 +22224,14 @@ function processList13($list, $coinsFilter = []) {
     if (!item?.p) return false;
     return $coinsFilter.length === 0 || $coinsFilter.includes(item.s.toUpperCase());
   }).map((item) => {
-    const date = item.ut ? (0, import_dayjs16.default)(Number(item.ut)) : (0, import_dayjs16.default)();
+    const date = item.ut ? (0, import_dayjs20.default)(Number(item.ut)) : (0, import_dayjs20.default)();
     const priceIRT = Number(num(item.p)) || 0;
     const price = num(item.p, { decimalPlaces: 8, multiply: 10 }) || 0;
     const volume_1d = num(item.mc, { roundUp: true, multiply: 10 }) || 0;
     const coin_volume_1d = priceIRT > 0 ? num(item.mc, { divide: priceIRT }) : 0;
     const change_1d = num(item.c, { decimalPlaces: 2 }) || 0;
     return {
-      source: PLATFORM16.toLowerCase(),
+      source: PLATFORM20.toLowerCase(),
       currency: "IRR",
       symbol: item.s.toUpperCase(),
       price,
@@ -22021,18 +22248,18 @@ function processList13($list, $coinsFilter = []) {
 }
 
 // scrapers/sarmayex/scrape.js
-var scrape_exports17 = {};
-__export(scrape_exports17, {
-  COIN_USE: () => COIN_USE17,
+var scrape_exports21 = {};
+__export(scrape_exports21, {
+  COIN_USE: () => COIN_USE21,
   processList: () => processList14,
-  scrape: () => scrape17
+  scrape: () => scrape21
 });
-var import_dayjs17 = __toESM(require_dayjs_min(), 1);
-var PLATFORM17 = "Sarmayex";
-var URL17 = "https://api.sarmayex.com/api/v2/currencies";
-var COIN_USE17 = "all";
-async function scrape17($filterCoins = []) {
-  const data = await axiosRequest({ method: "get", url: URL17 });
+var import_dayjs21 = __toESM(require_dayjs_min(), 1);
+var PLATFORM21 = "Sarmayex";
+var URL21 = "https://api.sarmayex.com/api/v2/currencies";
+var COIN_USE21 = "all";
+async function scrape21($filterCoins = []) {
+  const data = await axiosRequest({ method: "get", url: URL21 });
   const currencies = data?.data?.currencies;
   if (!Array.isArray(currencies) || currencies.length === 0) {
     throw new Error("Sarmayex: empty currencies");
@@ -22042,7 +22269,7 @@ async function scrape17($filterCoins = []) {
 }
 function processList14($list, $coinsFilter = [], $lastUpdate = 0) {
   const wanted = $coinsFilter.length > 0 ? new Set($coinsFilter.map((c) => String(c).toUpperCase())) : null;
-  const date = $lastUpdate > 0 ? import_dayjs17.default.unix($lastUpdate) : (0, import_dayjs17.default)();
+  const date = $lastUpdate > 0 ? import_dayjs21.default.unix($lastUpdate) : (0, import_dayjs21.default)();
   const out = [];
   for (const c of $list) {
     if (!c || typeof c !== "object" || Array.isArray(c)) continue;
@@ -22054,7 +22281,7 @@ function processList14($list, $coinsFilter = [], $lastUpdate = 0) {
     const priceToman = num(sell?.marketPrice);
     if (priceToman <= 0) continue;
     out.push({
-      source: PLATFORM17.toLowerCase(),
+      source: PLATFORM21.toLowerCase(),
       currency: "IRR",
       symbol,
       price: num(priceToman, { multiply: 10, decimalPlaces: 8 }),
@@ -22073,24 +22300,24 @@ function processList14($list, $coinsFilter = [], $lastUpdate = 0) {
 }
 
 // scrapers/tabdeal/scrape.js
-var scrape_exports18 = {};
-__export(scrape_exports18, {
-  COIN_USE: () => COIN_USE18,
-  getLatest: () => getLatest16,
-  scrape: () => scrape18
+var scrape_exports22 = {};
+__export(scrape_exports22, {
+  COIN_USE: () => COIN_USE22,
+  getLatest: () => getLatest20,
+  scrape: () => scrape22
 });
-var import_dayjs18 = __toESM(require_dayjs_min(), 1);
-var PLATFORM18 = "Tabdeal";
-var URL18 = "https://api-web.tabdeal.org/r/plots/";
-var COIN_USE18 = "all";
-async function scrape18($coins = []) {
-  const data = await getLatest16($coins);
+var import_dayjs22 = __toESM(require_dayjs_min(), 1);
+var PLATFORM22 = "Tabdeal";
+var URL22 = "https://api-web.tabdeal.org/r/plots/";
+var COIN_USE22 = "all";
+async function scrape22($coins = []) {
+  const data = await getLatest20($coins);
   data.forEach((d) => {
-    d.source = PLATFORM18.toLowerCase();
+    d.source = PLATFORM22.toLowerCase();
   });
   return data;
 }
-async function getLatest16($filterCoins = []) {
+async function getLatest20($filterCoins = []) {
   const data = await request14("currency_prices", {
     limit: 1e3
   });
@@ -22102,7 +22329,7 @@ async function getLatest16($filterCoins = []) {
 async function request14($uri, $params = {}) {
   const result = await axiosRequest({
     method: "get",
-    url: URL18 + $uri,
+    url: URL22 + $uri,
     params: $params,
     useProxy: true
   });
@@ -22119,7 +22346,7 @@ function processList15($list, $coinsFilter = []) {
     return $coinsFilter.length === 0 || $coinsFilter.includes(data.symbol.toUpperCase());
   }).map((data) => {
     const market = data.markets.filter((market2) => market2.second_currency.symbol === "IRT")[0];
-    const date = (0, import_dayjs18.default)();
+    const date = (0, import_dayjs22.default)();
     return {
       currency: "IRR",
       symbol: data.symbol.toUpperCase(),
@@ -22148,87 +22375,78 @@ function priceUSDT3($list) {
 }
 
 // scrapers/tetherland/scrape.js
-var scrape_exports19 = {};
-__export(scrape_exports19, {
-  COIN_USE: () => COIN_USE19,
-  getLatest: () => getLatest17,
-  scrape: () => scrape19
+var scrape_exports23 = {};
+__export(scrape_exports23, {
+  COIN_USE: () => COIN_USE23,
+  getLatest: () => getLatest21,
+  processList: () => processList16,
+  scrape: () => scrape23
 });
-var import_dayjs19 = __toESM(require_dayjs_min(), 1);
-var PLATFORM19 = "Tetherland";
-var URL19 = "https://api.tetherland.com/currencies";
-var COIN_USE19 = "all";
-async function scrape19($coins = []) {
-  return await getLatest17($coins);
+var import_dayjs23 = __toESM(require_dayjs_min(), 1);
+var PLATFORM23 = "Tetherland";
+var URL23 = "https://service.tetherland.ir/api/v5/currencies";
+var COIN_USE23 = "all";
+async function scrape23($coins = []) {
+  return await getLatest21($coins);
 }
-async function getLatest17($filterCoins = []) {
-  const data = await request15("", {});
-  if (!data?.data?.currencies || Object.keys(data.data.currencies).length === 0) {
+async function getLatest21($filterCoins = []) {
+  const data = await axiosRequest({ method: "get", url: URL23 });
+  if (!Array.isArray(data?.data) || data.data.length === 0) {
     throw new Error("Response data is empty");
   }
-  return processList16(data.data.currencies, $filterCoins);
-}
-async function request15($uri, $params = {}) {
-  const result = await axiosRequest({
-    method: "get",
-    url: URL19 + $uri,
-    params: $params
-  });
-  return result;
+  return processList16(data.data, $filterCoins);
 }
 function processList16($list, $coinsFilter = []) {
-  return Object.keys($list).filter((symbol) => {
-    const upper = symbol.toUpperCase();
-    return $coinsFilter.length === 0 || $coinsFilter.includes(upper);
-  }).map((symbol) => {
-    const data = $list[symbol];
-    const date = (0, import_dayjs19.default)();
-    return {
-      source: PLATFORM19.toLowerCase(),
-      currency: "IRR",
-      symbol: symbol.toUpperCase(),
-      price: num(data.price || data.buy_price, { multiply: 10, decimalPlaces: 8 }) || 0,
-      volume_1d: 0,
-      coin_volume_1d: 0,
-      change_1d: num(data.diff24d, { decimalPlaces: 2 }) || 0,
-      last_update: {
-        date: date.toISOString(),
-        timestamp: date.unix(),
-        moment: date
-      }
-    };
-  });
+  const date = (0, import_dayjs23.default)();
+  return $list.filter((data) => {
+    if (!data?.symbol) return false;
+    const symbol = String(data.symbol).toUpperCase();
+    return $coinsFilter.length === 0 || $coinsFilter.includes(symbol);
+  }).map((data) => ({
+    source: PLATFORM23.toLowerCase(),
+    currency: "IRR",
+    symbol: String(data.symbol).toUpperCase(),
+    price: num(data.toman_amount, { multiply: 10, decimalPlaces: 8 }),
+    volume_1d: 0,
+    coin_volume_1d: 0,
+    change_1d: num(data.changes_24h, { decimalPlaces: 2 }),
+    last_update: {
+      date: date.toISOString(),
+      timestamp: date.unix(),
+      moment: date
+    }
+  })).filter((row) => row.price > 0);
 }
 
 // scrapers/wallex/scrape.js
-var scrape_exports20 = {};
-__export(scrape_exports20, {
-  COIN_USE: () => COIN_USE20,
-  getLatest: () => getLatest18,
-  scrape: () => scrape20
+var scrape_exports24 = {};
+__export(scrape_exports24, {
+  COIN_USE: () => COIN_USE24,
+  getLatest: () => getLatest22,
+  scrape: () => scrape24
 });
-var import_dayjs20 = __toESM(require_dayjs_min(), 1);
-var PLATFORM20 = "Wallex";
-var URL20 = "https://api.wallex.ir/v1/";
-var COIN_USE20 = "all";
-async function scrape20($coins = []) {
-  const data = await getLatest18($coins);
+var import_dayjs24 = __toESM(require_dayjs_min(), 1);
+var PLATFORM24 = "Wallex";
+var URL24 = "https://api.wallex.ir/v1/";
+var COIN_USE24 = "all";
+async function scrape24($coins = []) {
+  const data = await getLatest22($coins);
   data.forEach((d) => {
-    d.source = PLATFORM20.toLowerCase();
+    d.source = PLATFORM24.toLowerCase();
   });
   return data;
 }
-async function getLatest18($filterCoins = []) {
-  const data = await request16("markets", {});
+async function getLatest22($filterCoins = []) {
+  const data = await request15("markets", {});
   if (!data?.symbols || Object.keys(data.symbols).length === 0) {
     throw new Error("Response data is empty");
   }
   return processList17(data.symbols, $filterCoins);
 }
-async function request16($uri, $params = {}) {
+async function request15($uri, $params = {}) {
   const result = await axiosRequest({
     method: "get",
-    url: URL20 + $uri,
+    url: URL24 + $uri,
     params: $params
   });
   if (!result?.result) {
@@ -22243,7 +22461,7 @@ function processList17($list, $coinsFilter = []) {
     if (!data?.stats?.lastPrice) return false;
     return $coinsFilter.length === 0 || $coinsFilter.includes(data.baseAsset.toUpperCase());
   }).map((data) => {
-    const date = (0, import_dayjs20.default)();
+    const date = (0, import_dayjs24.default)();
     return {
       currency: "IRR",
       symbol: data.baseAsset.toUpperCase(),
@@ -22265,26 +22483,30 @@ function processList17($list, $coinsFilter = []) {
 
 // generated/js-scraper-imports.js
 var SCRAPERS = {
-  "ariomex": scrape_exports,
-  "arzpaya": scrape_exports2,
-  "bidarz": scrape_exports3,
-  "bitimen": scrape_exports4,
-  "bitmax": scrape_exports5,
-  "bitpin": scrape_exports6,
-  "coinmarketcap": scrape_exports7,
-  "coinpaprika": scrape_exports8,
-  "exir": scrape_exports9,
-  "hitobit": scrape_exports10,
-  "huluex": scrape_exports11,
-  "kifpool": scrape_exports12,
-  "nobitex": scrape_exports13,
-  "ompfinex": scrape_exports14,
-  "ramzinex": scrape_exports15,
-  "saraf": scrape_exports16,
-  "sarmayex": scrape_exports17,
-  "tabdeal": scrape_exports18,
-  "tetherland": scrape_exports19,
-  "wallex": scrape_exports20
+  "abantether": scrape_exports,
+  "ariomex": scrape_exports2,
+  "arzpaya": scrape_exports3,
+  "balinex": scrape_exports4,
+  "bidarz": scrape_exports5,
+  "bit24": scrape_exports6,
+  "bitimen": scrape_exports7,
+  "bitmax": scrape_exports8,
+  "bitpin": scrape_exports9,
+  "coinmarketcap": scrape_exports10,
+  "coinpaprika": scrape_exports11,
+  "exir": scrape_exports12,
+  "hitobit": scrape_exports13,
+  "huluex": scrape_exports14,
+  "kifpool": scrape_exports15,
+  "nobitex": scrape_exports16,
+  "okex": scrape_exports17,
+  "ompfinex": scrape_exports18,
+  "ramzinex": scrape_exports19,
+  "saraf": scrape_exports20,
+  "sarmayex": scrape_exports21,
+  "tabdeal": scrape_exports22,
+  "tetherland": scrape_exports23,
+  "wallex": scrape_exports24
 };
 
 // runtime/js/entry.js

@@ -1,0 +1,112 @@
+[
+  {
+    "id": 1,
+    "market_name": "BTC/IRT",
+    "quote_coin_decimal": 0,
+    "base_coin_decimal": 7,
+    "each_price": "13078689261.0000000000000000",
+    "auth_required": false,
+    "is_favorite": false,
+    "total_min": "50000",
+    "max_leverage": "50.0",
+    "margin_profit_retention_fee": "0.000",
+    "margin_order_expire_days": 30,
+    "min_long_margin_leverage": "1.5",
+    "min_short_margin_leverage": "1.0",
+    "max_long_margin_leverage": "50.0",
+    "max_short_margin_leverage": "50.0",
+    "base_coin": {
+      "symbol": "BTC",
+      "name": "bitcoin",
+      "fa_name": "بیت کوین",
+      "logo": "https://exchange-storage.bit24.cash/exchange/icons/Bitcoin - BTC.png",
+      "coin_type": 0
+    },
+    "quote_coin": {
+      "symbol": "IRT",
+      "name": "Toman",
+      "fa_name": "تومان",
+      "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+      "coin_type": 1
+    },
+    "margin_order_status": {
+      "index": 1,
+      "name": "فعال"
+    },
+    "bot_order_status": {
+      "index": 1,
+      "name": "فعال"
+    },
+    "badge": {
+      "index": 1,
+      "fa_name": "عادی",
+      "en_name": "Normal",
+      "description": null
+    },
+    "market_24h_information": {
+      "base_volume": "32.6256781",
+      "quote_volume": "434578006610",
+      "change_percent": "-3.48",
+      "change_amount": "-472150795",
+      "min_price": "13006234042",
+      "max_price": "13653443874",
+      "first_price": "13558878295",
+      "last_price": "13086727500"
+    }
+  },
+  {
+    "id": 7,
+    "market_name": "USDT/IRT",
+    "quote_coin_decimal": 0,
+    "base_coin_decimal": 2,
+    "each_price": "0",
+    "auth_required": true,
+    "is_favorite": false,
+    "total_min": "50000",
+    "max_leverage": null,
+    "margin_profit_retention_fee": null,
+    "margin_order_expire_days": null,
+    "min_long_margin_leverage": null,
+    "min_short_margin_leverage": null,
+    "max_long_margin_leverage": null,
+    "max_short_margin_leverage": null,
+    "base_coin": {
+      "symbol": "USDT",
+      "name": "Tether",
+      "fa_name": "تتر",
+      "logo": "https://exchange-storage.bit24.cash/exchange/icons/Tether - USDT.png",
+      "coin_type": 0
+    },
+    "quote_coin": {
+      "symbol": "IRT",
+      "name": "Toman",
+      "fa_name": "تومان",
+      "logo": "https://exchange-storage.bit24.cash/exchange/icons/IRT (1) 1.png",
+      "coin_type": 1
+    },
+    "margin_order_status": {
+      "index": 0,
+      "name": "غیرفعال"
+    },
+    "bot_order_status": {
+      "index": 0,
+      "name": "غیرفعال"
+    },
+    "badge": {
+      "index": 1,
+      "fa_name": "عادی",
+      "en_name": "Normal",
+      "description": null
+    },
+    "market_24h_information": {
+      "base_volume": "0",
+      "quote_volume": "0",
+      "change_percent": "0",
+      "change_amount": "0",
+      "min_price": "0",
+      "max_price": "0",
+      "first_price": "0",
+      "last_price": "0"
+    }
+  }
+]
