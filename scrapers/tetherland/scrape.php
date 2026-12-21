@@ -3,27 +3,31 @@
 /** @return list<array<string,mixed>> */
 function parse_tetherland(mixed $data, array $coins): array
 {
-    $currencies = is_array($data) ? ($data['data']['currencies'] ?? null) : null;
-    if (!is_array($currencies) || $currencies === []) {
+    $rows = is_array($data) ? ($data['data'] ?? null) : null;
+    if (!is_array($rows) || $rows === []) {
         throw new RuntimeException('Tetherland: empty currencies');
     }
     $out = [];
     $lu = last_update_now();
-    foreach ($currencies as $symbol => $item) {
-        if (!is_array($item)) {
+    foreach ($rows as $item) {
+        if (!is_array($item) || empty($item['symbol'])) {
             continue;
         }
-        $symbol = strtoupper((string) $symbol);
+        $symbol = strtoupper((string) $item['symbol']);
         if (!coin_allowed($coins, $symbol)) {
+            continue;
+        }
+        $price = num($item['toman_amount'] ?? null, ['multiply' => 10, 'decimalPlaces' => 8]);
+        if ($price <= 0) {
             continue;
         }
         $out[] = [
             'currency' => 'IRR',
             'symbol' => $symbol,
-            'price' => num(($item['price'] ?? null) ?: ($item['buy_price'] ?? 0), ['multiply' => 10, 'decimalPlaces' => 8]),
+            'price' => $price,
             'volume_1d' => 0,
             'coin_volume_1d' => 0,
-            'change_1d' => num($item['diff24d'] ?? 0, ['decimalPlaces' => 2]),
+            'change_1d' => num($item['changes_24h'] ?? 0, ['decimalPlaces' => 2]),
             'source' => 'tetherland',
             'last_update' => $lu,
         ];
@@ -34,7 +38,7 @@ function parse_tetherland(mixed $data, array $coins): array
 function job_tetherland(): array
 {
     return [
-        'url' => 'https://api.tetherland.com/currencies',
+        'url' => 'https://service.tetherland.ir/api/v5/currencies',
     ];
 }
 
