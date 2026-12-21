@@ -9,7 +9,7 @@
 ![Workers](https://img.shields.io/badge/workers-JS%20%7C%20PHP%20%7C%20Python-f7df1e)
 ![Exchanges](https://img.shields.io/badge/scrapers-20-blue)
 
-**IranCrypto Tracker** is a lightweight, high-availability market data collection system powering [IranCrypto.market](https://irancrypto.market). It periodically fetches real-time ticker prices, order books, and 24-hour trading volumes across 20 cryptocurrency exchanges and global data feeds (including Iranian exchanges and CoinMarketCap / CoinPaprika), standardizes raw payloads into a unified schema, and securely ships them to the platform **Ingest API**.
+**IranCrypto Tracker** is a lightweight, high-availability market data collection system powering [IranCrypto.market](https://irancrypto.market). It periodically fetches real-time ticker prices, order books, and 24-hour trading volumes across 24 cryptocurrency exchanges and global data feeds (including Iranian exchanges and CoinMarketCap / CoinPaprika), standardizes raw payloads into a unified schema, and securely ships them to the platform **Ingest API**.
 
 ---
 
@@ -64,7 +64,7 @@ flowchart TB
     F1["AWS Lambda / Scheduled Server<br/>Node.js 24+<br/>track.cjs --all --finalize"]
   end
 
-  subgraph exchanges["20 Exchange APIs & Feeds"]
+  subgraph exchanges["24 Exchange APIs & Feeds"]
     E["nobitex · wallex · bitpin · coinmarketcap · coinpaprika · …"]
   end
 
