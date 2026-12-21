@@ -1023,6 +1023,62 @@ function http_get_text(string $url, array $headers = []): string
 // ===== scrapers =====
 
 
+// --- abantether ---
+
+/** @return list<array<string,mixed>> */
+function parse_abantether(mixed $data, array $coins): array
+{
+    $rows = is_array($data) ? ($data['data'] ?? null) : null;
+    if (!is_array($rows) || $rows === []) {
+        throw new RuntimeException('AbanTether: empty');
+    }
+    $out = [];
+    $lu = last_update_now();
+    foreach ($rows as $row) {
+        if (!is_array($row) || empty($row['symbol'])) {
+            continue;
+        }
+        if (($row['coin_type'] ?? '') !== 'COIN' || empty($row['is_active'])) {
+            continue;
+        }
+        $symbol = strtoupper((string) $row['symbol']);
+        if (!coin_allowed($coins, $symbol)) {
+            continue;
+        }
+        $mid = ((float) ($row['price_buy'] ?? 0) + (float) ($row['price_sell'] ?? 0)) / 2;
+        $price = num($mid, ['multiply' => 10, 'decimalPlaces' => 8]);
+        if ($price <= 0) {
+            continue;
+        }
+        $out[] = [
+            'currency' => 'IRR',
+            'symbol' => $symbol,
+            'price' => $price,
+            'volume_1d' => 0,
+            'coin_volume_1d' => 0,
+            'change_1d' => num($row['percent_change_24h'] ?? 0, ['decimalPlaces' => 2]),
+            'source' => 'abantether',
+            'last_update' => $lu,
+        ];
+    }
+    return $out;
+}
+
+function job_abantether(): array
+{
+    return ['url' => 'https://api.abantether.ir/api/v2/manager/coins'];
+}
+
+function register_abantether(): array
+{
+    return [
+        'coin_use' => 'all',
+        'job' => 'job_abantether',
+        'parse' => 'parse_abantether',
+    ];
+}
+
+
 // --- ariomex ---
 
 /** @return list<array<string,mixed>> */
@@ -1150,6 +1206,94 @@ function register_arzpaya(): array
 }
 
 
+// --- balinex ---
+
+/** @return list<array<string,mixed>> */
+function parse_balinex(array $rows, array $coins): array
+{
+    $out = [];
+    $lu = last_update_now();
+    foreach ($rows as $row) {
+        if (!is_array($row)) {
+            continue;
+        }
+        if (($row['quoteCurrency'] ?? '') !== 'IRT' || ($row['enabled'] ?? true) === false || empty($row['baseCurrency'])) {
+            continue;
+        }
+        $symbol = strtoupper((string) $row['baseCurrency']);
+        if (!coin_allowed($coins, $symbol)) {
+            continue;
+        }
+        $price = num($row['price'] ?? null, ['multiply' => 10, 'decimalPlaces' => 8]);
+        if ($price <= 0) {
+            continue;
+        }
+        $out[] = [
+            'currency' => 'IRR',
+            'symbol' => $symbol,
+            'price' => $price,
+            'volume_1d' => num($row['volume'] ?? null, ['roundUp' => true, 'multiply' => 10]),
+            'coin_volume_1d' => num($row['volume24h'] ?? null),
+            'change_1d' => num($row['percentChange24h'] ?? null, ['decimalPlaces' => 2]),
+            'source' => 'balinex',
+            'last_update' => $lu,
+        ];
+    }
+    return $out;
+}
+
+/** @return list<array<string,mixed>> */
+function scrape_balinex(array $coins): array
+{
+    $body = json_encode([
+        'sortMarkets' => 'MOST_VOLUME',
+        'filterLabels' => [],
+        'search' => '',
+        'favorite' => false,
+        'sort' => [],
+        'populate' => [],
+        'query' => [],
+    ]);
+    $all = [];
+    $offset = 0;
+    while (true) {
+        if (!assert_time_budget(HTTP_TIMEOUT_SEC + 5)) {
+            break;
+        }
+        $response = http_request(
+            'POST',
+            "https://api.balinex.com/landing/v3/markets/{$offset}/500",
+            [],
+            ['Content-Type' => 'application/json'],
+            $body,
+        )['json'];
+        $items = is_array($response) ? ($response['result']['items'] ?? null) : null;
+        if (!is_array($items) || $items === []) {
+            break;
+        }
+        foreach ($items as $row) {
+            $all[] = $row;
+        }
+        $offset += count($items);
+        if ($offset >= (int) ($response['result']['total'] ?? 0)) {
+            break;
+        }
+    }
+    if ($all === []) {
+        throw new RuntimeException('Balinex: empty');
+    }
+    return parse_balinex($all, $coins);
+}
+
+function register_balinex(): array
+{
+    return [
+        'coin_use' => 'all',
+        'scrape' => 'scrape_balinex',
+    ];
+}
+
+
 // --- bidarz ---
 
 /**
@@ -1222,6 +1366,81 @@ function register_bidarz(): array
     return [
         'coin_use' => 'all',
         'scrape' => 'scrape_bidarz',
+    ];
+}
+
+
+// --- bit24 ---
+
+/** @return list<array<string,mixed>> */
+function parse_bit24(array $rows, array $coins): array
+{
+    $out = [];
+    $lu = last_update_now();
+    foreach ($rows as $row) {
+        if (!is_array($row)) {
+            continue;
+        }
+        $base = $row['base_coin'] ?? [];
+        if (($row['quote_coin']['symbol'] ?? '') !== 'IRT' || empty($base['symbol'])) {
+            continue;
+        }
+        $symbol = strtoupper((string) $base['symbol']);
+        if (!coin_allowed($coins, $symbol)) {
+            continue;
+        }
+        $info = $row['market_24h_information'] ?? [];
+        $last = (float) ($info['last_price'] ?? 0);
+        $price = num($last > 0 ? $last : (float) ($row['each_price'] ?? 0), ['multiply' => 10, 'decimalPlaces' => 8]);
+        if ($price <= 0) {
+            continue;
+        }
+        $out[] = [
+            'currency' => 'IRR',
+            'symbol' => $symbol,
+            'price' => $price,
+            'volume_1d' => num($info['quote_volume'] ?? 0, ['roundUp' => true, 'multiply' => 10]),
+            'coin_volume_1d' => num($info['base_volume'] ?? 0),
+            'change_1d' => num($info['change_percent'] ?? 0, ['decimalPlaces' => 2]),
+            'source' => 'bit24',
+            'last_update' => $lu,
+        ];
+    }
+    return $out;
+}
+
+/** @return list<array<string,mixed>> */
+function scrape_bit24(array $coins): array
+{
+    $all = [];
+    $page = 1;
+    $lastPage = 1;
+    while ($page <= $lastPage) {
+        if (!assert_time_budget(HTTP_TIMEOUT_SEC + 5)) {
+            break;
+        }
+        $response = http_get_json('https://pro.bit24.cash/api/v3/markets', ['per_page' => 100, 'page' => $page]);
+        $results = is_array($response) ? ($response['data']['results'] ?? null) : null;
+        if (!is_array($results) || $results === []) {
+            break;
+        }
+        foreach ($results as $row) {
+            $all[] = $row;
+        }
+        $lastPage = (int) ($response['data']['last_page'] ?? 1);
+        $page++;
+    }
+    if ($all === []) {
+        throw new RuntimeException('Bit24: empty');
+    }
+    return parse_bit24($all, $coins);
+}
+
+function register_bit24(): array
+{
+    return [
+        'coin_use' => 'all',
+        'scrape' => 'scrape_bit24',
     ];
 }
 
@@ -1901,6 +2120,61 @@ function register_nobitex(): array
 }
 
 
+// --- okex ---
+
+/** @return list<array<string,mixed>> */
+function parse_okex(mixed $data, array $coins): array
+{
+    if (!is_array($data) || $data === []) {
+        throw new RuntimeException('OKEX: empty');
+    }
+    $out = [];
+    $lu = last_update_now();
+    foreach ($data as $row) {
+        if (!is_array($row) || empty($row['asset'])) {
+            continue;
+        }
+        if (empty($row['allowBuy']) && empty($row['allowSell'])) {
+            continue;
+        }
+        $symbol = strtoupper((string) $row['asset']);
+        if (!coin_allowed($coins, $symbol)) {
+            continue;
+        }
+        $mid = ((float) ($row['buyAmt'] ?? 0) + (float) ($row['sellAmt'] ?? 0)) / 2;
+        $price = num($mid, ['multiply' => 10, 'decimalPlaces' => 8]);
+        if ($price <= 0) {
+            continue;
+        }
+        $out[] = [
+            'currency' => 'IRR',
+            'symbol' => $symbol,
+            'price' => $price,
+            'volume_1d' => 0,
+            'coin_volume_1d' => 0,
+            'change_1d' => num($row['priceChange'] ?? 0, ['decimalPlaces' => 2]),
+            'source' => 'okex',
+            'last_update' => $lu,
+        ];
+    }
+    return $out;
+}
+
+function job_okex(): array
+{
+    return ['url' => 'https://azapi.ok-ex.io/api/v1/asset/otc/tickers'];
+}
+
+function register_okex(): array
+{
+    return [
+        'coin_use' => 'all',
+        'job' => 'job_okex',
+        'parse' => 'parse_okex',
+    ];
+}
+
+
 // --- ompfinex ---
 
 /**
@@ -2226,27 +2500,31 @@ function register_tabdeal(): array
 /** @return list<array<string,mixed>> */
 function parse_tetherland(mixed $data, array $coins): array
 {
-    $currencies = is_array($data) ? ($data['data']['currencies'] ?? null) : null;
-    if (!is_array($currencies) || $currencies === []) {
+    $rows = is_array($data) ? ($data['data'] ?? null) : null;
+    if (!is_array($rows) || $rows === []) {
         throw new RuntimeException('Tetherland: empty currencies');
     }
     $out = [];
     $lu = last_update_now();
-    foreach ($currencies as $symbol => $item) {
-        if (!is_array($item)) {
+    foreach ($rows as $item) {
+        if (!is_array($item) || empty($item['symbol'])) {
             continue;
         }
-        $symbol = strtoupper((string) $symbol);
+        $symbol = strtoupper((string) $item['symbol']);
         if (!coin_allowed($coins, $symbol)) {
+            continue;
+        }
+        $price = num($item['toman_amount'] ?? null, ['multiply' => 10, 'decimalPlaces' => 8]);
+        if ($price <= 0) {
             continue;
         }
         $out[] = [
             'currency' => 'IRR',
             'symbol' => $symbol,
-            'price' => num(($item['price'] ?? null) ?: ($item['buy_price'] ?? 0), ['multiply' => 10, 'decimalPlaces' => 8]),
+            'price' => $price,
             'volume_1d' => 0,
             'coin_volume_1d' => 0,
-            'change_1d' => num($item['diff24d'] ?? 0, ['decimalPlaces' => 2]),
+            'change_1d' => num($item['changes_24h'] ?? 0, ['decimalPlaces' => 2]),
             'source' => 'tetherland',
             'last_update' => $lu,
         ];
@@ -2257,7 +2535,7 @@ function parse_tetherland(mixed $data, array $coins): array
 function job_tetherland(): array
 {
     return [
-        'url' => 'https://api.tetherland.com/currencies',
+        'url' => 'https://service.tetherland.ir/api/v5/currencies',
     ];
 }
 
@@ -2340,9 +2618,12 @@ function register_wallex(): array
 function scraper_registry(): array
 {
     return [
+    'abantether' => register_abantether(),
     'ariomex' => register_ariomex(),
     'arzpaya' => register_arzpaya(),
+    'balinex' => register_balinex(),
     'bidarz' => register_bidarz(),
+    'bit24' => register_bit24(),
     'bitimen' => register_bitimen(),
     'bitmax' => register_bitmax(),
     'bitpin' => register_bitpin(),
@@ -2353,6 +2634,7 @@ function scraper_registry(): array
     'huluex' => register_huluex(),
     'kifpool' => register_kifpool(),
     'nobitex' => register_nobitex(),
+    'okex' => register_okex(),
     'ompfinex' => register_ompfinex(),
     'ramzinex' => register_ramzinex(),
     'saraf' => register_saraf(),
